@@ -1,0 +1,15 @@
+{
+  "name": "calendario-adviento",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Calendario de adviento con casilleros bloqueados por contraseña",
+  "scripts": {
+    "build": "node herramientas/construir.mjs",
+    "qr": "node herramientas/qr.mjs",
+    "serve": "npx serve ."
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,3649 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>El cuarto Rey</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — ESTÉTICA MADERA PATINADA Y PERGAMINO NAVIDEÑO
+       ========================================================================= */
+    :root {
+      --wood-darkest: #170d06;
+      --wood-dark: #2a180d;
+      --wood-mid: #3c2414;
+      --wood-light: #573620;
+      --wood-highlight: #734a2e;
+      --parchment: #f6f1e4;
+      --parchment-deep: #ece1ca;
+      --parchment-border: #d5c4a1;
+      --ink-dark: #29180d;
+      --ink-muted: #5d4635;
+      --green-xmas: #1f8a4c;
+      --green-xmas-dark: #156737;
+      --green-xmas-light: #2ca860;
+      --gold: #d4a03c;
+      --gold-bright: #f6ce6e;
+      --gold-soft: rgba(212, 160, 60, 0.2);
+      --amber-warm: #c96d2b;
+      --danger-soft: #9e3d2c;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #120a05;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(212, 160, 60, 0.1), transparent 48%),
+        radial-gradient(circle at 82% 86%, rgba(31, 138, 76, 0.09), transparent 48%);
+      color: var(--parchment);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       2. MARCO VERTICAL DE MADERA PATINADA (MAX-WIDTH 460PX)
+       ========================================================================= */
+    .viewport-wrapper {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    @media (min-width: 500px) {
+      .viewport-wrapper {
+        padding: 18px 12px;
+        align-items: center;
+      }
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--wood-dark);
+      background-image:
+        linear-gradient(180deg, rgba(255, 224, 175, 0.06) 0%, rgba(0, 0, 0, 0.25) 100%);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.78),
+        inset 0 0 0 1px rgba(212, 160, 60, 0.28),
+        inset 0 0 34px rgba(0, 0, 0, 0.56);
+      overflow: hidden;
+    }
+
+    @media (min-width: 500px) {
+      .app-frame {
+        min-height: 800px;
+        border-radius: 24px;
+        border: 5px solid var(--wood-mid);
+        outline: 1px solid rgba(212, 160, 60, 0.38);
+      }
+    }
+
+    /* =========================================================================
+       3. BARRA SUPERIOR CON BOTÓN ÁRBOL Y AUDIO
+       ========================================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, rgba(18, 9, 4, 0.92), rgba(42, 24, 13, 0.72));
+      border-bottom: 1px solid rgba(212, 160, 60, 0.25);
+      z-index: 25;
+      gap: 6px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.3px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: rgba(246, 241, 228, 0.1);
+      border: 1px solid rgba(212, 160, 60, 0.38);
+      color: var(--gold-bright);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.14s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(212, 160, 60, 0.24);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .count-badge {
+      background: var(--green-xmas);
+      color: #ffffff;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      min-width: 19px;
+      text-align: center;
+    }
+
+    .sub-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      background: rgba(18, 10, 5, 0.45);
+      border-bottom: 1px solid rgba(212, 160, 60, 0.14);
+      font-size: 0.72rem;
+      color: rgba(246, 241, 228, 0.85);
+    }
+
+    .sub-strip-pill {
+      color: var(--gold-bright);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    /* =========================================================================
+       4. ESCENARIO Y ANIMACIONES
+       ========================================================================= */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .fade-in {
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .shake-anim {
+      animation: shake 0.38s ease;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.58; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes snowFall {
+      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+      15% { opacity: 0.92; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(195px) translateX(12px); opacity: 0; }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes swingPendulum {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    @keyframes waveMove {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-14px); }
+    }
+
+    @keyframes windDrift {
+      0% { transform: translateX(-25px); opacity: 0; }
+      40% { opacity: 0.85; }
+      100% { transform: translateX(35px); opacity: 0; }
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 0.84; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.07); }
+    }
+
+    @keyframes dashDraw {
+      from { stroke-dashoffset: 340; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes needleWobble {
+      0%, 100% { transform: rotate(-14deg); }
+      50% { transform: rotate(18deg); }
+    }
+
+    /* =========================================================================
+       5. TARJETAS PERGAMINO Y ELEMENTOS DE UI
+       ========================================================================= */
+    .parchment-card {
+      background: linear-gradient(180deg, var(--parchment) 0%, #efe5cf 100%);
+      color: var(--ink-dark);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      border: 2px dashed var(--green-xmas);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 3px var(--parchment),
+        inset 0 0 18px rgba(173, 140, 88, 0.22);
+      position: relative;
+    }
+
+    .parchment-card.gold-border {
+      border-color: var(--gold);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .title-hero {
+      font-size: 1.72rem;
+      line-height: 1.15;
+      color: var(--ink-dark);
+      text-align: center;
+    }
+
+    .subtitle-hero {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--wood-dark);
+      color: var(--gold-bright);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 160, 60, 0.45);
+      margin-bottom: 9px;
+    }
+
+    .story-text {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      line-height: 1.54;
+      color: var(--ink-dark);
+      margin: 0 0 9px;
+    }
+
+    .story-text:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .story-quote {
+      background: rgba(212, 160, 60, 0.14);
+      border-left: 3px solid var(--gold);
+      padding: 9px 12px;
+      border-radius: 0 10px 10px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.91rem;
+      line-height: 1.46;
+      color: #3a2312;
+      margin: 9px 0;
+    }
+
+    /* =========================================================================
+       6. BOTONES
+       ========================================================================= */
+    .btn {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.13s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--green-xmas-light) 0%, var(--green-xmas) 55%, var(--green-xmas-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(21, 103, 55, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ebc05d 0%, #c68d27 100%);
+      color: #241307;
+      box-shadow: 0 6px 16px rgba(198, 141, 39, 0.38), inset 0 1px 0 rgba(255, 245, 215, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(42, 24, 13, 0.08);
+      color: var(--ink-dark);
+      border: 1.5px solid rgba(42, 24, 13, 0.26);
+    }
+
+    .btn-hint {
+      background: rgba(212, 160, 60, 0.16);
+      color: #5b3b09;
+      border: 1.5px dashed rgba(182, 128, 30, 0.6);
+      font-size: 0.85rem;
+      padding: 10px 12px;
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      color: var(--gold-bright);
+      text-decoration: underline;
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 5px;
+      opacity: 0.88;
+    }
+
+    .btn-link:hover {
+      opacity: 1;
+    }
+
+    /* =========================================================================
+       7. VENTANA DE ESCENA SVG
+       ========================================================================= */
+    .scene-window {
+      width: 100%;
+      height: 168px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 3px solid var(--wood-light);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.46), inset 0 0 24px rgba(0, 0, 0, 0.5);
+      margin-bottom: 12px;
+      position: relative;
+      background: #141c2c;
+    }
+
+    .scene-window.tall {
+      height: 205px;
+    }
+
+    .scene-window svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =========================================================================
+       8. MESA DE TRABAJO EXPANDIDA (6x6x6) + NOTA DE TALLER + ACORDEÓN
+       ========================================================================= */
+    .prototype-box {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: radial-gradient(circle at 28% 40%, #4d301d 0%, #231309 100%);
+      border: 1.5px solid rgba(212, 160, 60, 0.52);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.52);
+    }
+
+    .prototype-canvas {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: radial-gradient(circle at center, rgba(246, 206, 110, 0.16), rgba(16, 9, 4, 0.88));
+      border: 1px dashed rgba(212, 160, 60, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .prototype-summary {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .prototype-title {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .branch-counter-mini {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      background: rgba(31, 138, 76, 0.35);
+      border: 1px solid rgba(44, 168, 96, 0.6);
+      color: #d6ffe5;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .slot-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slot-chip {
+      font-size: 0.74rem;
+      color: rgba(246, 241, 228, 0.82);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-left: 3px solid rgba(212, 160, 60, 0.38);
+    }
+
+    .slot-chip.filled {
+      background: rgba(31, 138, 76, 0.25);
+      border-left-color: var(--green-xmas-light);
+      color: #ffffff;
+    }
+
+    /* Nota de taller viva al seleccionar una pieza */
+    .workshop-note-box {
+      background: rgba(25, 14, 7, 0.75);
+      border: 1px solid rgba(212, 160, 60, 0.32);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.79rem;
+      line-height: 1.4;
+      color: #f3e8d1;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .workshop-note-box strong {
+      color: var(--gold-bright);
+    }
+
+    /* Acordeón desplegable de historia dentro de la mesa */
+    .story-accordion {
+      margin-bottom: 11px;
+      border: 1px solid var(--parchment-border);
+      border-radius: 10px;
+      background: rgba(42, 24, 13, 0.045);
+      overflow: hidden;
+    }
+
+    .accordion-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .accordion-body {
+      padding: 0 11px 11px;
+      border-top: 1px dashed var(--parchment-border);
+      font-size: 0.86rem;
+    }
+
+    /* Grilla de 6 opciones (2x3) cómoda para el pulgar */
+    .craft-group {
+      margin-bottom: 11px;
+    }
+
+    .craft-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .option-grid-6 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .craft-option {
+      background: #fcf9f2;
+      border: 1.5px solid var(--parchment-border);
+      border-radius: 10px;
+      padding: 8px 8px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink-dark);
+      transition: all 0.14s ease;
+      box-shadow: 0 2px 4px rgba(42, 26, 16, 0.06);
+      min-height: 46px;
+    }
+
+    .craft-option:hover {
+      border-color: var(--gold);
+      background: #fffdf8;
+    }
+
+    .craft-option.selected {
+      background: linear-gradient(180deg, #e5f7ec 0%, #cef0dc 100%);
+      border-color: var(--green-xmas);
+      box-shadow: 0 0 0 2px rgba(31, 138, 76, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .craft-option .opt-ico {
+      font-size: 1.12rem;
+      flex-shrink: 0;
+    }
+
+    .craft-option .opt-text {
+      font-size: 0.77rem;
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    /* =========================================================================
+       9. TARJETA DE PROTOTIPO EXPERIMENTAL + DIAGNÓSTICO SIN SPOILERS
+       ========================================================================= */
+    .experiment-card {
+      margin-top: 12px;
+      background: linear-gradient(180deg, #fffaf0 0%, #f5ebd5 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(42, 24, 13, 0.12);
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-tag {
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(212, 160, 60, 0.22);
+      color: #6b4608;
+    }
+
+    .exp-tag.new {
+      background: rgba(31, 138, 76, 0.18);
+      color: var(--green-xmas-dark);
+    }
+
+    .exp-title {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 3px;
+    }
+
+    .exp-desc {
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin: 0 0 10px;
+      line-height: 1.38;
+    }
+
+    /* Indicador de Sintonía con la Historia (0..3 chispas doradas) */
+    .resonance-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #2b190d;
+      color: var(--parchment);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(212, 160, 60, 0.45);
+    }
+
+    .resonance-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .resonance-sparks {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .r-spark {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .r-spark.lit {
+      background: radial-gradient(circle, #ffe89e 0%, #d49428 100%);
+      color: #2b1606;
+      border-color: #fff3c4;
+      box-shadow: 0 0 10px rgba(246, 206, 110, 0.75);
+    }
+
+    .elf-note {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      background: rgba(42, 24, 13, 0.055);
+      border: 1px solid rgba(42, 24, 13, 0.14);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 7px;
+      font-size: 0.82rem;
+      line-height: 1.42;
+      color: var(--ink-dark);
+    }
+
+    .elf-avatar {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--wood-mid);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .hint-stack {
+      margin-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hint-item {
+      background: rgba(212, 160, 60, 0.14);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 9px 9px 0;
+      padding: 8px 10px;
+      font-size: 0.81rem;
+      line-height: 1.42;
+      color: #3a2312;
+    }
+
+    /* =========================================================================
+       10. RESULTADO DE JUGUETE, MAPA Y VITRINA
+       ========================================================================= */
+    .toy-showcase {
+      width: 146px;
+      height: 146px;
+      margin: 4px auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 206, 110, 0.34) 0%, rgba(42, 24, 13, 0.94) 72%);
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 28px rgba(212, 160, 60, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .clue-box {
+      background: linear-gradient(135deg, #2d1b0f 0%, #3f2615 100%);
+      color: var(--parchment);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      margin: 11px 0;
+    }
+
+    .clue-label {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-bright);
+      font-weight: 800;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clue-text {
+      font-family: var(--font-serif);
+      font-size: 0.91rem;
+      line-height: 1.48;
+      margin: 0;
+    }
+
+    .map-frame {
+      background: linear-gradient(180deg, #eadbb9 0%, #dcc597 100%);
+      border: 3px solid var(--wood-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(84, 52, 20, 0.4), 0 10px 25px rgba(0, 0, 0, 0.45);
+      margin-bottom: 12px;
+    }
+
+    .map-route-animated {
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      animation: dashDraw 1.8s ease forwards;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin: 12px 0;
+    }
+
+    .gallery-item {
+      background: #fbf7ec;
+      border: 1.5px solid var(--parchment-border);
+      border-radius: 13px;
+      padding: 9px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .gallery-item.featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #fff9ea 0%, #f5e6c4 100%);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 11px;
+      padding: 11px;
+    }
+
+    .gallery-thumb {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 206, 110, 0.24), #2a180d);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gallery-item.featured .gallery-thumb {
+      width: 82px;
+      height: 82px;
+      margin: 0;
+    }
+
+    .gallery-toy-name {
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.24;
+    }
+
+    .gallery-recipient {
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* =========================================================================
+       11. MODAL DEL ÁRBOL DE RAMIFICACIONES Y CUADERNO DEL TALLER
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 8, 4, 0.82);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+      animation: fadeSlideUp 0.2s ease both;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-scroll {
+      overflow-y: auto;
+      padding-right: 2px;
+      flex: 1;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5px;
+      margin: 10px 0 12px;
+    }
+
+    .tab-btn {
+      background: rgba(42, 24, 13, 0.08);
+      border: 1.5px solid var(--parchment-border);
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--wood-dark);
+      color: var(--gold-bright);
+      border-color: var(--gold);
+    }
+
+    .tree-act-block {
+      background: #fcf8ef;
+      border: 1.5px solid var(--parchment-border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tree-act-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tree-act-title {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .tree-branch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-left: 2px solid var(--gold);
+      margin-left: 8px;
+      padding-left: 10px;
+    }
+
+    .tree-branch-node {
+      background: #f5ecda;
+      border: 1px solid var(--parchment-border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.79rem;
+    }
+
+    .tree-branch-node.unlocked {
+      background: #e9f7ee;
+      border-color: rgba(31, 138, 76, 0.5);
+    }
+
+    .tree-branch-node.locked {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+
+    .proto-list-item {
+      background: #fcf8ef;
+      border: 1px solid var(--parchment-border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+    }
+
+    .proto-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .revisit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fcf8ef;
+      border: 1px solid var(--parchment-border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+    }
+
+    .mini-action-btn {
+      background: var(--green-xmas);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-action-btn:disabled {
+      background: #b5a791;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       12. PARTÍCULAS Y UTILIDADES
+       ========================================================================= */
+    .sparkle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 40;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold-bright);
+      animation: burstParticle 1.15s ease-out forwards;
+    }
+
+    @keyframes burstParticle {
+      0% { transform: translate(0, 0) scale(0.3); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.1); opacity: 0; }
+    }
+
+    .stack-gap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-wrapper">
+    <main class="app-frame" id="appFrame">
+      <!-- Capa de chispas doradas -->
+      <div class="sparkle-layer" id="sparkleLayer"></div>
+
+      <!-- Barra superior persistente -->
+      <header class="top-bar">
+        <div class="brand-mini" id="brandHomeBtn" title="Volver al inicio del juego">
+          <span>✦</span>
+          <span>El cuarto Rey</span>
+        </div>
+        <div class="top-actions">
+          <a href="index.html" class="icon-btn" style="text-decoration:none;" title="Volver al Calendario de Adviento">
+            <span>📅</span>
+            <span>Calendario</span>
+          </a>
+          <button class="icon-btn" id="treeModalBtn" aria-label="Abrir árbol de ramificaciones y cuaderno">
+            <span>🌳</span>
+            <span>Árbol</span>
+            <span class="count-badge" id="treeCountBadge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Franja sutil de progreso -->
+      <div class="sub-strip" id="subStrip" style="display:none;">
+        <span class="sub-strip-pill" id="subStripAct"></span>
+        <span id="subStripStats"></span>
+      </div>
+
+      <!-- Escenario dinámico -->
+      <section class="stage" id="stage"></section>
+    </main>
+  </div>
+
+  <!-- Modales -->
+  <div id="modalRoot"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         1. MOTOR DE SONIDO SINTETIZADO (WEB AUDIO API — 100% AUTOSUFICIENTE)
+         ========================================================================= */
+      const SoundEngine = {
+        ctx: null,
+        enabled: true,
+        bgm: null,
+
+        startBgm() {
+          if (!this.bgm) {
+            this.bgm = new Audio(encodeURI('canciones/Peaceful Christmas Carol Worship Instrumental Quiet Time & Devotional (1).mp3'));
+            this.bgm.loop = true;
+            this.bgm.volume = 0.55;
+          }
+          if (this.bgm.paused) {
+            this.bgm.play().catch(() => {});
+          }
+        },
+
+        init() {
+          this.startBgm();
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+
+        toggle() {
+          this.enabled = !this.enabled;
+          if (this.enabled) {
+            this.init();
+            this.playSpark();
+          }
+          updateTopBarUI();
+          saveGame();
+        },
+
+        // Sonido cálido de madera/engranaje al elegir pieza
+        playWoodGear() {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(125, now + 0.055);
+            gain.gain.setValueAtTime(0.13, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.065);
+          } catch (e) {}
+        },
+
+        // Destello suave al elegir una chispa mágica
+        playSpark() {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            [784, 1174.6, 1568].forEach((freq, idx) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sine';
+              const t = now + idx * 0.04;
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.001, t);
+              gain.gain.linearRampToValueAtTime(0.065, t + 0.014);
+              gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.32);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.34);
+            });
+          } catch (e) {}
+        },
+
+        // Chisporroteo curioso al fabricar un prototipo experimental
+        playExperimentFizz(matchCount) {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const seq = matchCount === 2 ? [440, 554.37, 622.25] : matchCount === 1 ? [392, 466.16, 370] : [330, 293.66, 246.94];
+            seq.forEach((freq, idx) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = idx === 1 ? 'sine' : 'triangle';
+              const t = now + idx * 0.095;
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.001, t);
+              gain.gain.linearRampToValueAtTime(0.085, t + 0.015);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.26);
+            });
+          } catch (e) {}
+        },
+
+        // Campanita de éxito al resolver una rama
+        playSuccessBell() {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+            notes.forEach((freq, i) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sine';
+              const t = now + i * 0.1;
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.001, t);
+              gain.gain.linearRampToValueAtTime(0.09, t + 0.018);
+              gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.8);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.82);
+            });
+          } catch (e) {}
+        },
+
+        // Acorde de transición de mapa
+        playMapChime() {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            [392.0, 493.88, 587.33, 783.99].forEach((freq, i) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sine';
+              const t = now + i * 0.085;
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.001, t);
+              gain.gain.linearRampToValueAtTime(0.068, t + 0.025);
+              gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.85);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(t);
+              osc.stop(t + 0.88);
+            });
+          } catch (e) {}
+        },
+
+        // Acorde cálido navideño en Belén
+        playBethlehemChord() {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const melody = [
+              { f: 523.25, t: 0.0, d: 1.0 },
+              { f: 659.25, t: 0.22, d: 1.0 },
+              { f: 783.99, t: 0.44, d: 1.2 },
+              { f: 987.77, t: 0.72, d: 0.9 },
+              { f: 1046.5, t: 1.02, d: 1.7 }
+            ];
+            melody.forEach((n) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sine';
+              const start = now + n.t;
+              osc.frequency.setValueAtTime(n.f, start);
+              gain.gain.setValueAtTime(0.001, start);
+              gain.gain.linearRampToValueAtTime(0.085, start + 0.04);
+              gain.gain.exponentialRampToValueAtTime(0.0008, start + n.d);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(start);
+              osc.stop(start + n.d + 0.05);
+            });
+          } catch (e) {}
+        }
+      };
+
+      /* =========================================================================
+         2. CATÁLOGO EXPANDIDO 6 × 6 × 6 (216 COMBINACIONES POSIBLES)
+         ========================================================================= */
+      const CATALOG = {
+        material: [
+          {
+            id: 'madera',
+            label: 'Madera de pino',
+            short: 'Pino',
+            icon: '🪵',
+            note: 'Liviana, cálida y fácil de tallar; resuena con calidez acústica y flota en el agua.',
+            color: '#a97442',
+            stroke: '#633c1b',
+            poetic: 'Pino Tallado'
+          },
+          {
+            id: 'laton',
+            label: 'Latón pulido',
+            short: 'Latón',
+            icon: '🔔',
+            note: 'Metálico y noble; resiste la humedad salada, refleja destellos y vibra con timbre agudo.',
+            color: '#ddb14b',
+            stroke: '#7c5914',
+            poetic: 'Latón Dorado'
+          },
+          {
+            id: 'cristal',
+            label: 'Cristal soplado',
+            short: 'Cristal',
+            icon: '🔮',
+            note: 'Transparente y sellado; protege del viento y la lluvia, y deja pasar la luz limpia.',
+            color: '#bfe8f7',
+            stroke: '#52879e',
+            poetic: 'Cristal Claro'
+          },
+          {
+            id: 'cera',
+            label: 'Cera de abeja',
+            short: 'Cera',
+            icon: '🕯️',
+            note: 'Moldeable y aromática; guarda fragancias, arde despacio e irradia un calor manso.',
+            color: '#f2ca70',
+            stroke: '#a87621',
+            poetic: 'Cera de Abeja'
+          },
+          {
+            id: 'tela',
+            label: 'Tela y lino',
+            short: 'Lino',
+            icon: '🧵',
+            note: 'Suave y liviana; se infla con la brisa, abriga las manos y envuelve con ternura.',
+            color: '#ece0c8',
+            stroke: '#9b835f',
+            poetic: 'Lino Hilado'
+          },
+          {
+            id: 'arcilla',
+            label: 'Arcilla cocida',
+            short: 'Arcilla',
+            icon: '🏺',
+            note: 'Firme y hueca por dentro; amplifica los ecos del viento y resiste muy bien el calor.',
+            color: '#c76e47',
+            stroke: '#73381e',
+            poetic: 'Arcilla Tibia'
+          }
+        ],
+        mechanism: [
+          {
+            id: 'engranajes',
+            label: 'Engranajes y resorte',
+            short: 'Engranajes',
+            icon: '⚙️',
+            note: 'Guarda impulso a cuerda para brindar movimiento constante, preciso y con ritmo propio.',
+            poetic: 'Autómata'
+          },
+          {
+            id: 'hilos',
+            label: 'Hilos y poleas',
+            short: 'Hilos',
+            icon: '🪢',
+            note: 'Permite balanceos suaves, cuerdas tensas que vibran o movimientos delicados de figura.',
+            poetic: 'Colgante'
+          },
+          {
+            id: 'lentes',
+            label: 'Lentes y espejos',
+            short: 'Lentes',
+            icon: '🪞',
+            note: 'Enfoca rayos, proyecta figuras en paredes o multiplica la claridad a gran distancia.',
+            poetic: 'Linterna'
+          },
+          {
+            id: 'aspas',
+            label: 'Aspas y fuelle',
+            short: 'Aspas',
+            icon: '🌀',
+            note: 'Aprovecha el viento o las corrientes de aire tibio para girar y soplar por conductos.',
+            poetic: 'Molinillo'
+          },
+          {
+            id: 'lenguetas',
+            label: 'Lengüetas y péndulo',
+            short: 'Lengüetas',
+            icon: '🎼',
+            note: 'Piezas finas afinadas que repican y producen notas musicales nítidas y delicadas.',
+            poetic: 'Cajita Sonora'
+          },
+          {
+            id: 'aguja',
+            label: 'Imán y aguja flotante',
+            short: 'Aguja',
+            icon: '🧭',
+            note: 'Se orienta por sí sola sin importar la niebla, buscando rumbos invisibles en la noche.',
+            poetic: 'Guía'
+          }
+        ],
+        spark: [
+          {
+            id: 'luz',
+            label: 'Luz de estrella',
+            short: 'Luz',
+            icon: '✨',
+            note: 'Brillo sereno que no quema y logra atravesar cualquier oscuridad o bruma.',
+            aura: '#ffe792',
+            poetic: 'de Luz Estelar'
+          },
+          {
+            id: 'musica',
+            label: 'Eco de melodía',
+            short: 'Melodía',
+            icon: '🎵',
+            note: 'Conserva canciones, risas y acordes en el aire para devolverlos cuando hace falta.',
+            aura: '#f5d27a',
+            poetic: 'de Melodía Eterna'
+          },
+          {
+            id: 'viento',
+            label: 'Aliento del norte',
+            short: 'Viento',
+            icon: '🌬️',
+            note: 'Brisa mansa y perpetua capaz de mantener en movimiento todo lo liviano.',
+            aura: '#9ee2ff',
+            poetic: 'del Viento Manso'
+          },
+          {
+            id: 'calor',
+            label: 'Brasa tibia',
+            short: 'Calor',
+            icon: '🔥',
+            note: 'Calor suave e inagotable que abriga el cuerpo y las manos sin lastimar.',
+            aura: '#ff9e4f',
+            poetic: 'de Abrigo Tibio'
+          },
+          {
+            id: 'memoria',
+            label: 'Hilo de memoria',
+            short: 'Memoria',
+            icon: '🌠',
+            note: 'Despierta recuerdos queridos y dibuja rostros, voces o escenas vividas en casa.',
+            aura: '#e6b8ff',
+            poetic: 'de Recuerdos Vivos'
+          },
+          {
+            id: 'calma',
+            label: 'Semilla de calma',
+            short: 'Calma',
+            icon: '🌿',
+            note: 'Aroma a bosque sereno y paz profunda que ahuyenta pesadillas y temores.',
+            aura: '#8be8b5',
+            poetic: 'de Paz Serena'
+          }
+        ]
+      };
+
+      const getPart = (slot, id) => CATALOG[slot].find((x) => x.id === id) || null;
+
+      /* =========================================================================
+         3. ACTOS, RAMAS MÚLTIPLES (ÁRBOL) Y PISTAS PROGRESIVAS SIN SPOILERS
+         ========================================================================= */
+      const ACTS = [
+        {
+          id: 'taller',
+          actNumber: 0,
+          shortName: 'Taller Nevado',
+          badge: 'Prólogo · Taller Nevado (Año 0 a.C.)',
+          locationName: 'El Taller Nevado',
+          recipient: 'Taller de Santa',
+          sceneId: 'taller',
+          headline: 'El primer invento del alba',
+          paragraphs: [
+            'El juego empieza en el taller de Santa, donde Santa y los elfos están ocupados haciendo regalos. Corre el año 0 a. C. Vos sos Santa y, de acuerdo a las profecías, sabés que un día el Mesías va a nacer y en un sueño se te revela que tenés que hacerle a ese niño algo que tenga como recuerdo de la niñez para que lleve con él toda su vida. Has convencido a los elfos de que te ayuden a crear juguetes e inventos esperando la llegada de ese día. Hay cientos de juguetes ya hechos y al comenzar el juego estás haciendo uno. La magia es parte de tu vida, pero el ingenio también, y con esa magia y la ayuda de los elfos inventan juguetes con cosas rudimentarias, pero los juguetes son muy sofisticados de todas maneras, por lo que hay que pensar cada uno de ellos. Un día llega a los oídos de Santa que el Mesías ha nacido. Lo único que sabe es que es el niño menos pensado, un niño de una familia pobre, pero nada más. En el juego Santa va conociendo niños de todo el mundo que lo van guiando hacia el Mesías, y él y los elfos van construyéndoles regalos de acuerdo a sus historias y va viajando por todo el mundo.'
+          ],
+          quote: '“Antes de que llegue el gran día, terminemos este autómata musical capaz de anunciar el alba por sí solo, sin que nadie tenga que tocarlo. Tiene que sonar limpio y moverse o respirar solito cuando amanece, Santa. ¡Hay más de una forma ingeniosa de lograrlo!” — Elfo Tornillo',
+          hints: [
+            'Nivel 1 (La necesidad): Buscamos un primer juguete de taller que funcione solo y llene la mañana helada de sonido agradable.',
+            'Nivel 2 (El oficio físico): Pensá en cuerpos que resuenen bien (livianos, huecos o metálicos) combinados con impulso propio, aire en movimiento o piezas afinadas que repiquen.',
+            'Nivel 3 (El toque mágico): Para anunciar el alba con canto propio, el corazón mágico del invento tiene que guardar y devolver notas en el aire.'
+          ],
+          branches: [
+            {
+              id: 'taller_a',
+              combo: { material: 'madera', mechanism: 'engranajes', spark: 'musica' },
+              name: 'Pajarito Cantor de Cuerda',
+              poem: 'Tallado en pino liviano con un resorte oculto: abre sus alitas con precisión y entona un trino cálido cada madrugada.',
+              reaction: 'El elfo Tornillo aplaude mientras el pajarito gira sobre la mesa: “¡Escuchá esa resonancia! Es pura carpintería con alma.”'
+            },
+            {
+              id: 'taller_b',
+              combo: { material: 'arcilla', mechanism: 'aspas', spark: 'musica' },
+              name: 'Flauta de Viento del Alba',
+              poem: 'Una cámara hueca de arcilla cocida con pequeñas aspas que soplan melodías tibias apenas se mueve el aire del taller.',
+              reaction: 'El elfo Chispa sonríe encantado: “El aire pasa por dentro y canta como un coro chiquito de montaña. ¡Gran hallazgo!”'
+            },
+            {
+              id: 'taller_c',
+              combo: { material: 'laton', mechanism: 'lenguetas', spark: 'musica' },
+              name: 'Relojito de Campanas del Taller',
+              poem: 'Una caja de latón brillante cuyas lengüetas afinadas repican un carillón cristalino en cuanto asoma la primera claridad.',
+              reaction: 'El elfo Tornillo ajusta sus anteojos: “¡Qué precisión metálica! Con este timbre nos despertamos con alegría hasta en pleno invierno.”'
+            }
+          ],
+          clueTitle: '¡Llega la gran noticia al taller!',
+          clueText: 'Un mensajero del viento golpea la ventana cubierta de escarcha: “¡El Mesías ha nacido! Nadie sabe en qué reino está... solo se sabe que es el niño menos pensado, hijo de una familia muy humilde.” ¡A emprender el viaje!'
+        },
+        {
+          id: 'puerto',
+          actNumber: 1,
+          shortName: 'Puerto de Erik',
+          badge: 'Acto 1 · Puerto Brumoso del Norte',
+          locationName: 'Puerto del Norte',
+          recipient: 'Erik, hijo de pescadores',
+          sceneId: 'puerto',
+          headline: 'La niebla salada sobre el muelle',
+          paragraphs: [
+            'Tu primera parada es un muelle cubierto de bruma espesa. Allí conocés a Erik, despierto junto a la ventana mientras el barco de su padre pesca mar adentro.',
+            'La humedad salada empapa todo el pueblo y la oscuridad es tan cerrada que Erik se angustia mirando el mar negro: no distingue dónde queda el horizonte ni cómo volverá el barco.'
+          ],
+          quote: '“Cuando cae esta niebla salada no se ve ni la punta del muelle... Ojalá tuviera algo resistente que atraviese la oscuridad o me muestre siempre hacia dónde queda el rumbo seguro.” — Erik',
+          hints: [
+            'Nivel 1 (La necesidad): Erik le teme a la oscuridad cerrada y a perder el rumbo en medio de la niebla húmeda del puerto.',
+            'Nivel 2 (El oficio físico): Lo que fabriques tiene que aguantar la sal y la humedad (algo sellado y transparente o bien un metal noble), capaz de proyectar claridad o orientarse sin ver el cielo.',
+            'Nivel 3 (El toque mágico): Entre tanta niebla nocturna, hace falta una chispa luminosa y serena capaz de atravesar lo oscuro.'
+          ],
+          branches: [
+            {
+              id: 'erik_a',
+              combo: { material: 'cristal', mechanism: 'lentes', spark: 'luz' },
+              name: 'Faro de Bolsillo Estelar',
+              poem: 'Un cilindro de cristal soplado con lentes tallados que proyecta un haz sereno y giratorio capaz de rasgar la bruma del cuarto.',
+              reaction: 'Erik acerca el pequeño faro al vidrio de su ventana: “¡Mirá cómo atraviesa la niebla! Ahora parece que el puerto nunca se apaga.”'
+            },
+            {
+              id: 'erik_b',
+              combo: { material: 'laton', mechanism: 'aguja', spark: 'luz' },
+              name: 'Brújula Luminosa del Puerto',
+              poem: 'Una caja sellada de latón pulido resistente al salitre, con una aguja que brilla suave en la oscuridad señalando siempre el rumbo firme.',
+              reaction: 'Erik la sostiene con fascinación: “Aunque el mar esté negro y llueva sal, la aguja nunca se pierde... ¡es el mejor regalo del mundo!”'
+            },
+            {
+              id: 'erik_c',
+              combo: { material: 'cristal', mechanism: 'aguja', spark: 'luz' },
+              name: 'Esfera Navegante de Niebla',
+              poem: 'Una burbuja transparente donde una aguja magnética flota suspendida en claridad estelar, guiando la vista como un pequeño cielo propio.',
+              reaction: 'Erik sonríe tranquilo por primera vez en la noche: “Parece un pedacito de estrella encerrado para cuidar el camino de papá.”'
+            }
+          ],
+          clueTitle: 'Pista de Erik hacia el Mesías',
+          clueText: '“Gracias, Santa... ahora puedo dormir en paz. Antes de zarpar, un marinero viejo contó que anoche apareció una estrella quieta que apunta hacia las montañas del este, muy lejos de los palacios.”'
+        },
+        {
+          id: 'montana',
+          actNumber: 2,
+          shortName: 'Aldea de Mei',
+          badge: 'Acto 2 · Aldea de Montaña Alta',
+          locationName: 'Aldea de Montaña',
+          recipient: 'Mei, joven tejedora',
+          sceneId: 'montana',
+          headline: 'El silencio entre ráfagas heladas',
+          paragraphs: [
+            'Siguiendo la estrella llegás a una aldea colgada entre picos nevados. En una casa de vigas crujientes, Mei teje mantas mientras el viento helado golpea fuerte contra los postigos.',
+            'En esa aldea alta nunca hubo instrumentos musicales: solo se oye el silbido frío del aire golpeando las piedras durante horas.'
+          ],
+          quote: '“El viento golpea toda la noche y nunca conocimos la música acá arriba... Sueño con transformar este aire frío en notas que nos hagan compañía mientras trabajamos.” — Mei',
+          hints: [
+            'Nivel 1 (La necesidad): En la aldea sobra viento y falta música; Mei quiere convertir la quietud helada en melodía viva.',
+            'Nivel 2 (El oficio físico): Buscá materiales que vibren o amplifiquen el sonido (maderas resonantes, cámaras huecas o metales afinados) junto a cuerdas tensas, piezas que repiquen o conductos de aire.',
+            'Nivel 3 (El toque mágico): O bien guardás acordes mágicos dentro del instrumento, o invocás una brisa perpetua que haga cantar piezas afinadas sin descanso.'
+          ],
+          branches: [
+            {
+              id: 'mei_a',
+              combo: { material: 'madera', mechanism: 'lenguetas', spark: 'musica' },
+              name: 'Caja de Música del Valle',
+              poem: 'Tallada en pino resonante con diminutas lengüetas afinadas que devuelven dulces melodías cálidas en medio de la montaña.',
+              reaction: 'Mei apoya el oído sobre la madera con los ojos brillosos: “¡Así suena la música! Parece que toda la casa se llenó de calor.”'
+            },
+            {
+              id: 'mei_b',
+              combo: { material: 'arcilla', mechanism: 'aspas', spark: 'musica' },
+              name: 'Ocarina Giratoria de Montaña',
+              poem: 'Una vasija hueca de arcilla con aspas delicadas que capturan las ráfagas de la ventana y las convierten en flautas suaves.',
+              reaction: 'Mei ríe al colgarla en el postigo: “¡El viento helado ya no asusta, ahora nos canta canciones!”'
+            },
+            {
+              id: 'mei_c',
+              combo: { material: 'laton', mechanism: 'lenguetas', spark: 'viento' },
+              name: 'Carrillón Perpetuo de la Cumbre',
+              poem: 'Campanillas y lengüetas de latón pulido mecidas por una brisa mansa e inagotable que repica notas cristalinas incluso cuando cesa la tormenta.',
+              reaction: 'Mei levanta la vista asombrada: “Aunque la noche quede muda, sigue sonando despacito como lluvia de estrellas.”'
+            },
+            {
+              id: 'mei_d',
+              combo: { material: 'madera', mechanism: 'hilos', spark: 'musica' },
+              name: 'Arpa Eólica de Bolsillo',
+              poem: 'Un pequeño bastidor de pino con hilos tensados que vibran con cada corriente de aire, liberando acordes que acompañan el telar.',
+              reaction: 'Mei roza las cuerdas con delicadeza: “Se parece a mi telar... pero en vez de lana, teje canciones en el aire.”'
+            }
+          ],
+          clueTitle: 'Pista de Mei hacia el Mesías',
+          clueText: '“Nunca voy a olvidar este sonido, Santa. Ayer pasaron unos mercaderes contando que sabios y pastores están mirando hacia el sur, donde el cielo se abre inmenso sobre la arena del desierto.”'
+        },
+        {
+          id: 'desierto',
+          actNumber: 3,
+          shortName: 'Desierto de Sami',
+          badge: 'Acto 3 · Desierto Helado',
+          locationName: 'Valle del Desierto',
+          recipient: 'Sami, joven pastor',
+          sceneId: 'desierto',
+          headline: 'Frío y nostalgia bajo las estrellas',
+          paragraphs: [
+            'Cruzás las colinas hasta un desierto nocturno donde la temperatura cae en picada. Junto a unas brasas moribundas, Sami cuida sus ovejas solo, envuelto en un manto fino.',
+            'Tiembla de frío y te confiesa en voz baja que lo más duro de la vigilia es extrañar los rostros, las voces y las historias de su familia allá lejos en el pueblo.'
+          ],
+          quote: '“Las madrugadas acá congelan los dedos... y cuando miro el fuego apagarse, daría cualquier cosa por sentir abrigo o volver a ver aunque sea las sombras de las historias de mi casa.” — Sami',
+          hints: [
+            'Nivel 1 (La necesidad): Sami sufre dos cosas distintas esta noche: el frío helado del desierto y la nostalgia por los rostros e historias de su familia.',
+            'Nivel 2 (El oficio físico): Tenés dos caminos posibles: crear algo que guarde o mueva el abrigo (con materiales que abriguen, ardan manso o resistan el calor) o algo que proyecte escenas y figuras queridas.',
+            'Nivel 3 (El toque mágico): Pensá en una chispa que entregue abrigo inagotable para sus manos, o una chispa capaz de traer de vuelta escenas y recuerdos de hogar.'
+          ],
+          branches: [
+            {
+              id: 'sami_a',
+              combo: { material: 'cera', mechanism: 'lentes', spark: 'memoria' },
+              name: 'Linterna de Cera y Recuerdos',
+              poem: 'Un fanal de cera tibia con pequeños lentes que proyectan sobre las piedras las escenas risueñas y los rostros queridos de la casa de Sami.',
+              reaction: 'Sami se emociona mirando las figuras cálidas: “¡Son las historias que cuenta mi abuelo! Siento que mi familia está acá conmigo.”'
+            },
+            {
+              id: 'sami_b',
+              combo: { material: 'laton', mechanism: 'aspas', spark: 'calor' },
+              name: 'Carrusel Tibio de Sombras',
+              poem: 'Un pequeño cilindro de latón con aspas que gira impulsado por su propia brasa inagotable, entibiando las manos mientras danza en calma.',
+              reaction: 'Sami acerca sus dedos helados: “¡Cómo abriga! Y ver esas aspas girar despacito me quita todo el miedo de la madrugada.”'
+            },
+            {
+              id: 'sami_c',
+              combo: { material: 'tela', mechanism: 'hilos', spark: 'calor' },
+              name: 'Muñeco de Lino Abrigado',
+              poem: 'Un compañero articulado de tela suave y costuras tibias que guarda en su pecho una brasa mansa para abrazar en las noches heladas.',
+              reaction: 'Sami lo aprieta contra su abrigo con una sonrisa enorme: “Es calentito como un abrazo de casa... ¡ya no tiemblo nada!”'
+            },
+            {
+              id: 'sami_d',
+              combo: { material: 'cera', mechanism: 'aspas', spark: 'calor' },
+              name: 'Molino de Calor Manso',
+              poem: 'Una pieza moldeada en cera aromática cuyas aspas giran con el aire tibio, esparciendo perfume a miel y abrigo parejo junto al rebaño.',
+              reaction: 'Sami respira hondo: “Huele a miel tibia y entibia todo alrededor sin asustar a ninguna oveja.”'
+            },
+            {
+              id: 'sami_e',
+              combo: { material: 'tela', mechanism: 'lentes', spark: 'memoria' },
+              name: 'Teatrino Portátil de Sombras Familiares',
+              poem: 'Un lienzo desplegable de lino iluminado por pequeños espejos que dibuja los recuerdos más felices del hogar de Sami bajo las estrellas.',
+              reaction: 'Sami sonríe con lágrimas de alegría: “Puedo abrirlo cada noche y volver a ver a todos los que quiero.”'
+            }
+          ],
+          clueTitle: 'Pista de Sami: ¡el destino final!',
+          clueText: '“¡Gracias, Santa! Escuchame bien antes de irte: esta misma noche, camino a un pueblo chiquito llamado Belén, pasó una pareja muy humilde buscando techo donde nadie les abría la puerta. Mirá esa estrella sobre la colina... ¡se detuvo justo ahí!”'
+        },
+        {
+          id: 'belen',
+          actNumber: 4,
+          shortName: 'Belén (El Pesebre)',
+          badge: 'Acto Final · Belén',
+          locationName: 'El Pesebre de Belén',
+          recipient: 'El Niño Jesús',
+          sceneId: 'belen',
+          headline: 'El niño menos pensado',
+          paragraphs: [
+            'Dejás el trineo tras la colina y te acercás en silencio al establo humilde. No hay guardias ni palacios de oro: solo paja tibia, María, José y un recién nacido envuelto en pañales bajo la estrella.',
+            'Tu sueño se cumplió. Acá no hay fórmulas cerradas ni errores: cualquiera de las 216 combinaciones creará un recuerdo único de niñez para que el Niño lleve consigo toda la vida.'
+          ],
+          quote: '“Elegí libremente con el corazón, Santa. Cada pieza que pongas acá quedará guardada para siempre.” — Los elfos Tornillo y Chispa',
+          isFinale: true,
+          branches: []
+        }
+      ];
+
+      /* =========================================================================
+         4. CATÁLOGO DE PROTOTIPOS CURIOSOS DEL TALLER (32 ESPECIALES + DINÁMICOS)
+         ========================================================================= */
+      const CURIOUS_CATALOG = {
+        'cera+hilos+luz': {
+          name: 'Vela Colgante Titilante',
+          desc: 'Se balancea como un candelabro miniatura y deja chispitas doradas al moverse.'
+        },
+        'tela+aspas+viento': {
+          name: 'Mini Cometa de Mesa',
+          desc: 'Apenas la soltás, da dos vueltas sobre el taller y aterriza en el gorro de Tornillo.'
+        },
+        'madera+hilos+calma': {
+          name: 'Hamaca de Duendes',
+          desc: 'Se mece tan despacio y huele tan bien a bosque que dan ganas de dormir la siesta.'
+        },
+        'cristal+engranajes+musica': {
+          name: 'Caja de Copos Cantores',
+          desc: 'Gira con un sonido de cristalitos chocando como carámbanos en invierno.'
+        },
+        'laton+lentes+calor': {
+          name: 'Lupa Tostadora de Castañas',
+          desc: 'Concentra tanto calor tibio que Tornillo casi la usa para calentar su té.'
+        },
+        'arcilla+engranajes+calor': {
+          name: 'Teterita Caminante',
+          desc: 'Da pasitos cortos por la mesa mientras mantiene tibio todo lo que toca.'
+        },
+        'tela+aguja+calma': {
+          name: 'Almohadita Buscapaz',
+          desc: 'Se gira solita hacia el rincón más silencioso de la habitación.'
+        },
+        'madera+aguja+memoria': {
+          name: 'Brújula de la Nostalgia',
+          desc: 'No apunta al norte: apunta siempre hacia el lugar donde uno fue feliz.'
+        },
+        'cera+engranajes+calma': {
+          name: 'Trompo Perfumado de Miel',
+          desc: 'Gira en silencio absoluto dejando un rastro dulce a colmena tibia.'
+        },
+        'cristal+aspas+viento': {
+          name: 'Remolino de Escarcha',
+          desc: 'Atrapa brisas heladas adentro de una esfera y dibuja espirales de nieve.'
+        },
+        'laton+hilos+musica': {
+          name: 'Péndulo de Campana Viajera',
+          desc: 'Cada vaivén suelta una nota aguda que rebota por todo el taller.'
+        },
+        'arcilla+lentes+luz': {
+          name: 'Linterna de Cueva Estrellada',
+          desc: 'Proyecta puntitos cálidos por un solo extremo como un pequeño telescopio.'
+        },
+        'tela+lenguetas+musica': {
+          name: 'Pandereta Acolchada',
+          desc: 'Hace un tintineo tan suavecito que parece un susurro de cascabeles.'
+        },
+        'cera+lenguetas+musica': {
+          name: 'Armónica de Colmena',
+          desc: 'Tiene notas dulces y pegajosas; Chispa no puede parar de sonreír al probarla.'
+        },
+        'madera+lentes+luz': {
+          name: 'Caleidoscopio del Bosque',
+          desc: 'Refleja destellos dorados entre vetas de pino formando estrellas de papel.'
+        },
+        'laton+engranajes+viento': {
+          name: 'Ventilador de Bolsillo a Cuerda',
+          desc: 'Sopla con energía sorprendente y desordena todos los planos de la mesa.'
+        },
+        'cristal+hilos+memoria': {
+          name: 'Atrapasueños de Vidrio',
+          desc: 'Al balancearse refleja escenas fugaces como si fueran recuerdos en burbujas.'
+        },
+        'arcilla+aguja+calor': {
+          name: 'Piedra Guía del Fogón',
+          desc: 'Se entibia sola cada vez que la apuntás hacia una chimenea encendida.'
+        },
+        'tela+engranajes+viento': {
+          name: 'Barquito Velero de Sobremesa',
+          desc: 'Infla su pequeña vela con brisa propia y navega sobre las virutas de madera.'
+        },
+        'cera+aguja+luz': {
+          name: 'Boya Luminosa de Miel',
+          desc: 'Brilla suavemente mientras busca el norte, aunque se ablanda si la apuran.'
+        },
+        'madera+aspas+viento': {
+          name: 'Veleta Juguetona de Techo',
+          desc: 'Gira sin descanso creando pequeños remolinos de aserrín aromático.'
+        },
+        'laton+aspas+musica': {
+          name: 'Sirena Miniatura de Bronce',
+          desc: 'Silba con brillo metálico cada vez que sus aspas toman velocidad.'
+        },
+        'cristal+lenguetas+calma': {
+          name: 'Copas Cantoras de Paz',
+          desc: 'Emiten un zumbido cristalino tan sereno que adormece a los renos.'
+        },
+        'arcilla+hilos+calma': {
+          name: 'Móvil Terracota de Siesta',
+          desc: 'Baila colgado de sus poleas esparciendo olor a tierra mojada y bosque.'
+        },
+        'tela+lentes+luz': {
+          name: 'Proyector de Nubes Blancas',
+          desc: 'Dibuja sombras suaves y esponjosas en el techo, como un cielo de algodón.'
+        },
+        'cera+aspas+memoria': {
+          name: 'Calecita de Aromas Antiguos',
+          desc: 'Al girar libera perfumes que recuerdan tardes de lluvia y pan casero.'
+        },
+        'madera+lenguetas+calor': {
+          name: 'Marimba Tibia de Invierno',
+          desc: 'Sus teclas de pino están siempre calentitas al tacto.'
+        },
+        'laton+aguja+memoria': {
+          name: 'Reloj de Bolsillo del Ayer',
+          desc: 'Su aguja no marca la hora: señala los momentos más lindos del año.'
+        },
+        'cristal+aguja+calma': {
+          name: 'Esfera de Quietud Polar',
+          desc: 'Su aguja se detiene en calma absoluta y apacigua cualquier nervio.'
+        },
+        'arcilla+lenguetas+viento': {
+          name: 'Chiflo Resonante de Barro',
+          desc: 'Un silbato rústico con mucho carácter, aunque un poco rebelde al afinarse.'
+        },
+        'tela+aguja+memoria': {
+          name: 'Pañuelo Buscahistorias',
+          desc: 'Se arruga y estira suave como señalando viejas cartas guardadas.'
+        },
+        'madera+engranajes+viento': {
+          name: 'Abanico Mecánico de Taller',
+          desc: 'Aletea con ritmo constante para refrescar a los elfos tras horas de trabajo.'
+        }
+      };
+
+      function getExperimentalPrototype(sel) {
+        const key = `${sel.material}+${sel.mechanism}+${sel.spark}`;
+        if (CURIOUS_CATALOG[key]) {
+          return { key, ...CURIOUS_CATALOG[key], sel: { ...sel } };
+        }
+        // Generador poético para cualquiera de las 216 combinaciones
+        const mat = getPart('material', sel.material);
+        const mech = getPart('mechanism', sel.mechanism);
+        const spk = getPart('spark', sel.spark);
+
+        const mechNouns = {
+          engranajes: 'Autómata',
+          hilos: 'Móvil',
+          lentes: 'Visor',
+          aspas: 'Molinillo',
+          lenguetas: 'Sonajero',
+          aguja: 'Buscador'
+        };
+        const sparkAdj = {
+          luz: 'Luminoso',
+          musica: 'Cantor',
+          viento: 'Ventoso',
+          calor: 'Tibio',
+          memoria: 'Nostálgico',
+          calma: 'Sereno'
+        };
+        const name = `${mechNouns[sel.mechanism]} ${sparkAdj[sel.spark]} de ${mat.short}`;
+        const desc = `Un curioso invento que combina ${mat.label.toLowerCase()} con ${mech.label.toLowerCase()} y un toque de ${spk.label.toLowerCase()}.`;
+        return { key, name, desc, sel: { ...sel } };
+      }
+
+      /* =========================================================================
+         5. DIAGNÓSTICO CUALITATIVO SIN SPOILERS (BORI Y TILO)
+         ========================================================================= */
+      function analyzeAttemptWithoutSpoilers(act, sel) {
+        // Calcular sintonía con la rama válida más cercana (0, 1 o 2)
+        let bestBranch = act.branches[0];
+        let bestMatches = -1;
+
+        act.branches.forEach((b) => {
+          let m = 0;
+          if (b.combo.material === sel.material) m++;
+          if (b.combo.mechanism === sel.mechanism) m++;
+          if (b.combo.spark === sel.spark) m++;
+          if (m > bestMatches) {
+            bestMatches = m;
+            bestBranch = b;
+          }
+        });
+
+        const materialFitsAny = act.branches.some((b) => b.combo.material === sel.material);
+        const mechFitsAny = act.branches.some((b) => b.combo.mechanism === sel.mechanism);
+        const sparkFitsAny = act.branches.some((b) => b.combo.spark === sel.spark);
+
+        // Observación indirecta de Tornillo (oficio físico: material + mecanismo) SIN NOMBRES
+        let boriText = '';
+        if (act.id === 'taller') {
+          if (!materialFitsAny) {
+            if (sel.material === 'tela' || sel.material === 'cera') {
+              boriText = 'El prototipo quedó simpático, pero este cuerpo absorbe demasiado las vibraciones... para que el alba se escuche nítida necesitamos un material que resuene con más firmeza.';
+            } else {
+              boriText = 'Buen intento de taller, aunque esta base no acompaña bien el timbre sonoro que buscamos para despertar la mañana.';
+            }
+          } else if (!mechFitsAny) {
+            boriText = 'El cuerpo tiene buena presencia acústica, pero el mecanismo elegido no logra activar el canto por sí solo sin que alguien intervenga.';
+          } else if (bestBranch.combo.material !== sel.material || bestBranch.combo.mechanism !== sel.mechanism) {
+            boriText = 'Ambas piezas físicas tienen potencial por separado, pero juntas no terminan de encajar entre sí. Probá otra manera de combinar ese cuerpo con un movimiento acorde.';
+          } else {
+            boriText = '¡Ojo, Santa! La estructura física y el mecanismo funcionan de maravilla juntos; el detalle que falta está en el alma mágica del invento.';
+          }
+        } else if (act.id === 'puerto') {
+          if (!materialFitsAny) {
+            if (sel.material === 'tela' || sel.material === 'cera') {
+              boriText = 'El prototipo quedó tierno, pero con la humedad salada y las ráfagas del puerto no aguantaría dos noches... necesitamos una base más firme, noble o traslúcida.';
+            } else {
+              boriText = 'Para un muelle cubierto de bruma marina conviene una carcasa que resista el salitre o deje pasar limpiamente la claridad hacia afuera.';
+            }
+          } else if (!mechFitsAny) {
+            boriText = 'La carcasa aguanta bien el clima del muelle, pero este mecanismo no ayuda a proyectar un haz a lo lejos ni a señalar un rumbo seguro entre la niebla.';
+          } else if (bestBranch.combo.material !== sel.material || bestBranch.combo.mechanism !== sel.mechanism) {
+            boriText = 'Las piezas son dignas de un puerto, pero esta combinación en particular no aprovecha al máximo ni el reflejo ni la orientación.';
+          } else {
+            boriText = '¡Impecable trabajo físico! Aguanta la niebla marina y está listo para guiar... pero todavía le falta el destello mágico adecuado.';
+          }
+        } else if (act.id === 'montana') {
+          if (!materialFitsAny) {
+            boriText = 'En una aldea tan silenciosa y helada necesitamos un cuerpo que vibre, resuene o amplifique el aire con musicalidad; este material apaga demasiado el sonido.';
+          } else if (!mechFitsAny) {
+            boriText = 'El material tiene buen potencial sonoro, pero el mecanismo elegido no convierte el movimiento ni el aire de la montaña en notas.';
+          } else if (bestBranch.combo.material !== sel.material || bestBranch.combo.mechanism !== sel.mechanism) {
+            boriText = 'Vas muy bien orientado con lo físico, pero el cuerpo y el mecanismo que elegiste pertenecen a instrumentos distintos. Recombiná pensando cómo suena cada uno.';
+          } else {
+            boriText = '¡Qué lindo instrumento armamos! Físicamente está listo para acompañar el telar de Mei; revisemos qué clase de chispa le dará vida.';
+          }
+        } else if (act.id === 'desierto') {
+          if (!materialFitsAny) {
+            boriText = 'En la helada del desierto este cuerpo queda demasiado frío o rígido para acompañar a un pastor solitario; buscá algo más cálido, moldeable, suave o capaz de acompañar una llama mansa.';
+          } else if (!mechFitsAny) {
+            boriText = 'El material acompaña bien la noche del desierto, pero el mecanismo no logra ni mover aire tibio, ni abrazar, ni proyectar escenas familiares.';
+          } else if (bestBranch.combo.material !== sel.material || bestBranch.combo.mechanism !== sel.mechanism) {
+            boriText = 'Estas piezas sirven en el desierto, pero están mezclando dos ideas diferentes (dar abrigo vs. mostrar recuerdos). Elegí un camino y hacelo coherente.';
+          } else {
+            boriText = 'La parte artesanal quedó redonda para acompañar a Sami en la madrugada; prestá atención a la chispa que completa esa idea.';
+          }
+        }
+
+        // Observación indirecta de Chispa (efecto mágico) SIN NOMBRES
+        let tiloText = '';
+        if (act.id === 'taller') {
+          if (!sparkFitsAny) {
+            tiloText = 'El hechizo quedó bonito, pero nuestro autómata del alba sigue sin llenar el taller con una canción propia.';
+          } else {
+             tiloText = '¡Esta chispa canta hermoso! No la sueltes si te parece que va bien; probá ajustar la parte física junto al elfo Tornillo.';
+          }
+        } else if (act.id === 'puerto') {
+          if (!sparkFitsAny) {
+            tiloText = 'En medio de una niebla tan cerrada, Erik seguiría sin ver nada en su cuarto ni distinguir un faro en la oscuridad.';
+          } else {
+            tiloText = 'Ese brillo sereno atraviesa la bruma de maravilla; solo falta encontrar el cuerpo y mecanismo correctos para contenerlo.';
+          }
+        } else if (act.id === 'montana') {
+          if (!sparkFitsAny) {
+            tiloText = 'La energía se siente linda, pero no termina de transformar la quietud de la montaña en melodía viva ni en aire perpetuo que haga sonar el instrumento.';
+          } else if (bestBranch.combo.spark !== sel.spark) {
+            tiloText = 'La chispa encaja con el espíritu de la montaña, aunque este instrumento en particular pediría otro tipo de impulso mágico para sonar.';
+          } else {
+            tiloText = 'El aura mágica acompaña perfecto el sueño de Mei; fijate qué ajuste mecánico o material le falta.';
+          }
+        } else if (act.id === 'desierto') {
+          if (!sparkFitsAny) {
+            tiloText = 'Sami pasa frío y extraña a los suyos: esta chispa no le abriga las manos ni le devuelve las escenas de su hogar.';
+          } else if (bestBranch.combo.spark !== sel.spark) {
+            tiloText = 'Esa magia alivia a Sami, pero no coincide con lo que construiste físicamente: fijate si tu prototipo está pensado para dar abrigo o para proyectar recuerdos.';
+          } else {
+            tiloText = 'Esta chispa toca directo el corazón de Sami; revisá que la estructura física acompañe la misma intención.';
+          }
+        }
+
+        const resonanceText =
+          bestMatches === 2
+            ? '¡Muy cerca! Dos aspectos encajan en sintonía'
+            : bestMatches === 1
+              ? 'Algo vibra bien en una de las piezas'
+              : 'Curioso invento, pero va por otro rumbo';
+
+        return {
+          matchCount: bestMatches,
+          resonanceText,
+          boriText,
+          tiloText
+        };
+      }
+
+      /* =========================================================================
+         6. ESTADO GLOBAL Y PERSISTENCIA EN LOCALSTORAGE
+         ========================================================================= */
+      const SAVE_KEY = 'taller_anio_0_v2_ramas';
+      const ES_GITHUB_PAGES = /\.github\.io$/i.test(location.hostname);
+      if (!ES_GITHUB_PAGES) {
+        try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+      }
+      const TOTAL_STORY_BRANCHES = ACTS.reduce((acc, a) => acc + a.branches.length, 0); // 15 ramas
+
+      const createInitialState = () => ({
+        screen: 'title', // 'title' | 'story' | 'workbench' | 'result' | 'map' | 'epilogue' | 'gallery'
+        actIndex: 0,
+        highestAct: 0,
+        selection: { material: null, mechanism: null, spark: null },
+        lastInspected: null, // { slot, id }
+        storyAccordionOpen: false,
+        hintLevelByAct: { 0: 0, 1: 0, 2: 0, 3: 0 },
+        lastExperiment: null, // resultado de prototipo experimental actual
+        lastSolvedBranch: null, // rama recién descubierta para pantalla result
+        wasNewBranch: false,
+        solvedActs: {}, // { 0: true, ... }
+        discoveredBranches: {}, // { taller_a: { ...branch, actId, actIndex, combo } }
+        chosenToyByAct: {}, // { 0: branchId, ... }
+        discoveredPrototypes: {}, // { 'cera+hilos+luz': { key, name, desc, sel } }
+        bethlehemToy: null, // juguete final único de Belén
+        mapFrom: 0,
+        mapTo: 1,
+        soundEnabled: true,
+        treeTab: 'branches' // 'branches' | 'prototypes' | 'progress'
+      });
+
+      let state = createInitialState();
+
+      function loadGame() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.highestAct === 'number') return parsed;
+        } catch (e) {}
+        return null;
+      }
+
+      function saveGame() {
+        try {
+          const toSave = {
+            screen: state.screen === 'title' ? 'story' : state.screen,
+            actIndex: state.actIndex,
+            highestAct: state.highestAct,
+            hintLevelByAct: state.hintLevelByAct,
+            solvedActs: state.solvedActs,
+            discoveredBranches: state.discoveredBranches,
+            chosenToyByAct: state.chosenToyByAct,
+            discoveredPrototypes: state.discoveredPrototypes,
+            bethlehemToy: state.bethlehemToy,
+            mapFrom: state.mapFrom,
+            mapTo: state.mapTo,
+            soundEnabled: SoundEngine.enabled
+          };
+          localStorage.setItem(SAVE_KEY, JSON.stringify(toSave));
+        } catch (e) {}
+      }
+
+      function clearSave() {
+        try {
+          localStorage.removeItem(SAVE_KEY);
+        } catch (e) {}
+      }
+
+      function getTotalDiscoveredCount() {
+        const branches = Object.keys(state.discoveredBranches).length;
+        const protos = Object.keys(state.discoveredPrototypes).length;
+        const belen = state.bethlehemToy ? 1 : 0;
+        return branches + protos + belen;
+      }
+
+      function getActDiscoveredBranches(act) {
+        return act.branches.filter((b) => Boolean(state.discoveredBranches[b.id]));
+      }
+
+      /* =========================================================================
+         7. MOTOR SVG — ESCENAS ANIMADAS, COMPOSITOR DE 216 PROTOTIPOS Y MAPA
+         ========================================================================= */
+      function renderSceneSVG(sceneId) {
+        switch (sceneId) {
+          case 'title':
+          case 'taller':
+            return `
+              <svg viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="skyT" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0c1526"/>
+                    <stop offset="65%" stop-color="#1e314d"/>
+                    <stop offset="100%" stop-color="#2f435a"/>
+                  </linearGradient>
+                  <radialGradient id="winG" cx="50%" cy="50%" r="55%">
+                    <stop offset="0%" stop-color="#ffe79e"/>
+                    <stop offset="60%" stop-color="#e8a43c"/>
+                    <stop offset="100%" stop-color="#9e5618" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="400" height="190" fill="url(#skyT)"/>
+                <g fill="#fff5d1">
+                  <circle cx="44" cy="28" r="1.4" opacity="0.8"/>
+                  <circle cx="112" cy="20" r="1.8" opacity="0.9"/>
+                  <circle cx="182" cy="34" r="1.2" opacity="0.7"/>
+                  <circle cx="348" cy="38" r="1.4" opacity="0.8"/>
+                  <circle cx="248" cy="18" r="1.2" opacity="0.65"/>
+                </g>
+                <g transform="translate(296,24)" style="animation: pulseGlow 3s ease-in-out infinite; transform-origin: 0 0;">
+                  <path d="M0,-9 L2,-2 L9,0 L2,2 L0,9 L-2,2 L-9,0 L-2,-2 Z" fill="#ffe79e"/>
+                </g>
+                <path d="M0,142 Q75,88 155,134 T310,124 T400,140 L400,190 L0,190 Z" fill="#1b2b40"/>
+                <g fill="#122721">
+                  <polygon points="44,158 64,102 84,158"/>
+                  <polygon points="316,162 338,100 362,162"/>
+                  <polygon points="348,166 368,120 388,166"/>
+                </g>
+                <path d="M0,156 Q120,138 230,155 T400,150 L400,190 L0,190 Z" fill="#dce6f2"/>
+                <g transform="translate(128,80)">
+                  <rect x="108" y="4" width="16" height="34" fill="#593520"/>
+                  <circle cx="118" cy="-4" r="7" fill="#d9e4f0" opacity="0.35"/>
+                  <circle cx="126" cy="-16" r="9" fill="#d9e4f0" opacity="0.22"/>
+                  <rect x="14" y="34" width="116" height="56" rx="3" fill="#472816" stroke="#2c170b" stroke-width="2"/>
+                  <polygon points="2,38 72,-2 142,38" fill="#2c170b"/>
+                  <path d="M0,38 L72,-4 L144,38 L134,42 L72,6 L10,42 Z" fill="#eef5fc"/>
+                  <circle cx="72" cy="60" r="46" fill="url(#winG)" style="animation: flicker 2.8s ease-in-out infinite; transform-origin: 72px 60px;"/>
+                  <rect x="28" y="52" width="22" height="38" rx="3" fill="#2a160b" stroke="#6b4125" stroke-width="1.5"/>
+                  <circle cx="45" cy="72" r="2" fill="#f5cb69"/>
+                  <rect x="64" y="46" width="48" height="30" rx="4" fill="#ffd97d" stroke="#2a160b" stroke-width="2.5"/>
+                  <line x1="88" y1="46" x2="88" y2="76" stroke="#4a2813" stroke-width="2"/>
+                  <line x1="64" y1="61" x2="112" y2="61" stroke="#4a2813" stroke-width="2"/>
+                </g>
+                <g fill="#ffffff">
+                  <circle cx="38" cy="10" r="2" style="animation: snowFall 5.2s linear infinite;"/>
+                  <circle cx="95" cy="10" r="1.6" style="animation: snowFall 6.4s linear 1.2s infinite;"/>
+                  <circle cx="155" cy="10" r="2.2" style="animation: snowFall 4.8s linear 0.6s infinite;"/>
+                  <circle cx="220" cy="10" r="1.8" style="animation: snowFall 5.9s linear 2.1s infinite;"/>
+                  <circle cx="285" cy="10" r="2.1" style="animation: snowFall 5.1s linear 1.5s infinite;"/>
+                  <circle cx="355" cy="10" r="1.7" style="animation: snowFall 6.2s linear 0.3s infinite;"/>
+                </g>
+              </svg>`;
+
+          case 'puerto':
+            return `
+              <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="skyP" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#091322"/>
+                    <stop offset="100%" stop-color="#193047"/>
+                  </linearGradient>
+                  <linearGradient id="beamP" x1="0" y1="0.5" x2="1" y2="0.5">
+                    <stop offset="0%" stop-color="#ffe599" stop-opacity="0.6"/>
+                    <stop offset="100%" stop-color="#ffe599" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="175" fill="url(#skyP)"/>
+                <circle cx="65" cy="28" r="1.3" fill="#fff5d1" opacity="0.7"/>
+                <circle cx="145" cy="20" r="1.4" fill="#fff5d1" opacity="0.8"/>
+                <circle cx="240" cy="34" r="1.2" fill="#fff5d1" opacity="0.6"/>
+                <g transform="translate(335,28)" style="animation: pulseGlow 2.6s ease-in-out infinite; transform-origin: 0 0;">
+                  <path d="M0,-10 L2.2,-2.2 L10,0 L2.2,2.2 L0,10 L-2.2,2.2 L-10,0 L-2.2,-2.2 Z" fill="#ffe89e"/>
+                </g>
+                <polygon points="88,65 295,36 295,94" fill="url(#beamP)" style="animation: flicker 3.4s ease-in-out infinite;"/>
+                <path d="M0,128 Q65,108 128,132 L0,142 Z" fill="#111d29"/>
+                <rect x="78" y="60" width="20" height="62" fill="#d9d0bd"/>
+                <rect x="78" y="78" width="20" height="10" fill="#a83c2b"/>
+                <rect x="78" y="98" width="20" height="10" fill="#a83c2b"/>
+                <polygon points="75,60 88,48 101,60" fill="#2c1a0e"/>
+                <circle cx="88" cy="63" r="6" fill="#ffdf80"/>
+                <rect x="20" y="92" width="44" height="32" fill="#3a2315"/>
+                <polygon points="15,94 42,74 69,94" fill="#22130b"/>
+                <rect x="34" y="102" width="14" height="12" rx="2" fill="#ffd97d"/>
+                <rect x="0" y="128" width="400" height="47" fill="#0d2236"/>
+                <!-- Niebla flotante sobre el mar -->
+                <ellipse cx="220" cy="126" rx="140" ry="12" fill="#b7cedc" opacity="0.16" style="animation: waveMove 6s ease-in-out infinite;"/>
+                <g style="animation: waveMove 4.5s ease-in-out infinite;">
+                  <path d="M-20,142 Q20,135 60,142 T140,142 T220,142 T300,142 T380,142 T440,142" fill="none" stroke="#3c6788" stroke-width="2" opacity="0.6"/>
+                  <path d="M-10,156 Q35,148 80,156 T170,156 T260,156 T350,156 T440,156" fill="none" stroke="#5386ab" stroke-width="2" opacity="0.45"/>
+                </g>
+                <g transform="translate(265,119)">
+                  <path d="M0,12 L34,12 L28,20 L6,20 Z" fill="#1b120b"/>
+                  <path d="M16,12 L16,-6 L28,10 Z" fill="#d8cdb8" opacity="0.85"/>
+                  <circle cx="11" cy="8" r="2.2" fill="#ffd873"/>
+                </g>
+              </svg>`;
+
+          case 'montana':
+            return `
+              <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#141933"/>
+                    <stop offset="100%" stop-color="#2c3a5e"/>
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="175" fill="url(#skyM)"/>
+                <path d="M68,34 A16,16 0 1,0 88,50 A12,12 0 1,1 68,34 Z" fill="#f7e4b2" opacity="0.9"/>
+                <g transform="translate(320,26)" style="animation: pulseGlow 2.8s ease-in-out infinite; transform-origin: 0 0;">
+                  <path d="M0,-9 L2,-2 L9,0 L2,2 L0,9 L-2,2 L-9,0 L-2,-2 Z" fill="#ffe79e"/>
+                </g>
+                <polygon points="0,156 85,54 175,156" fill="#1c2742"/>
+                <polygon points="85,54 63,82 78,78 88,88 104,76" fill="#dbe6f4" opacity="0.85"/>
+                <polygon points="150,160 258,44 368,160" fill="#172038"/>
+                <polygon points="258,44 232,76 250,71 262,82 281,70" fill="#dbe6f4" opacity="0.85"/>
+                <path d="M0,146 Q120,122 240,142 T400,136 L400,175 L0,175 Z" fill="#23304a"/>
+                <g transform="translate(135,92)">
+                  <rect x="20" y="24" width="84" height="44" fill="#462b1b" stroke="#22130a" stroke-width="2"/>
+                  <path d="M4,26 Q62,2 120,26 Q104,28 96,24 L28,24 Q20,28 4,26 Z" fill="#201613"/>
+                  <rect x="40" y="34" width="44" height="24" rx="2" fill="#ffd678"/>
+                  <line x1="54" y1="34" x2="54" y2="58" stroke="#613920" stroke-width="1.5"/>
+                  <line x1="70" y1="34" x2="70" y2="58" stroke="#613920" stroke-width="1.5"/>
+                  <line x1="40" y1="46" x2="84" y2="46" stroke="#613920" stroke-width="1.5"/>
+                  <line x1="106" y1="24" x2="106" y2="34" stroke="#d4a03c" stroke-width="1.5"/>
+                  <ellipse cx="106" cy="40" rx="6" ry="8" fill="#d14b36"/>
+                </g>
+                <g stroke="#cfe2ff" stroke-width="2" fill="none" stroke-linecap="round">
+                  <path d="M35,84 Q90,74 135,84 T215,78" opacity="0.65" style="animation: windDrift 3.6s ease-in-out infinite;"/>
+                  <path d="M180,111 Q245,100 295,112 T370,104" opacity="0.55" style="animation: windDrift 4.2s ease-in-out 1.1s infinite;"/>
+                </g>
+              </svg>`;
+
+          case 'desierto':
+            return `
+              <svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0b1026"/>
+                    <stop offset="65%" stop-color="#1e244b"/>
+                    <stop offset="100%" stop-color="#3c2c44"/>
+                  </linearGradient>
+                  <radialGradient id="fireG" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffb84d" stop-opacity="0.82"/>
+                    <stop offset="100%" stop-color="#ff6a00" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="400" height="175" fill="url(#skyD)"/>
+                <g fill="#fff5d1">
+                  <circle cx="42" cy="24" r="1.4"/>
+                  <circle cx="98" cy="38" r="1.1"/>
+                  <circle cx="152" cy="18" r="1.6"/>
+                  <circle cx="220" cy="34" r="1.3"/>
+                  <circle cx="362" cy="32" r="1.4"/>
+                </g>
+                <g transform="translate(302,36)" style="animation: pulseGlow 2.4s ease-in-out infinite; transform-origin: 0 0;">
+                  <circle cx="0" cy="0" r="18" fill="#ffe79e" opacity="0.18"/>
+                  <path d="M0,-14 L3,-3 L14,0 L3,3 L0,14 L-3,3 L-14,0 L-3,-3 Z" fill="#fff0b5"/>
+                </g>
+                <path d="M0,126 Q100,94 205,122 T400,111 L400,175 L0,175 Z" fill="#3a2926"/>
+                <path d="M0,144 Q140,118 260,142 T400,132 L400,175 L0,175 Z" fill="#2a1c19"/>
+                <g fill="#1c1211" transform="translate(278,100)">
+                  <rect x="0" y="10" width="14" height="12"/>
+                  <rect x="16" y="6" width="18" height="16"/>
+                  <path d="M18,6 Q25,-2 32,6 Z"/>
+                  <rect x="36" y="11" width="14" height="11"/>
+                </g>
+                <g fill="#e8dfd0">
+                  <ellipse cx="92" cy="146" rx="13" ry="8"/>
+                  <circle cx="80" cy="144" r="4.5" fill="#3a2c24"/>
+                  <ellipse cx="122" cy="151" rx="12" ry="7.5"/>
+                  <circle cx="112" cy="149" r="4" fill="#3a2c24"/>
+                </g>
+                <circle cx="195" cy="142" r="34" fill="url(#fireG)" style="animation: flicker 1.8s ease-in-out infinite; transform-origin: 195px 142px;"/>
+                <line x1="184" y1="154" x2="206" y2="148" stroke="#52311d" stroke-width="4" stroke-linecap="round"/>
+                <line x1="186" y1="148" x2="204" y2="154" stroke="#3c2212" stroke-width="4" stroke-linecap="round"/>
+                <path d="M195,130 Q203,140 198,150 Q195,152 192,150 Q187,140 195,130 Z" fill="#ff9e3b"/>
+                <path d="M195,138 Q199,144 195,150 Q191,144 195,138 Z" fill="#fff099"/>
+              </svg>`;
+
+          case 'belen':
+          default:
+            return `
+              <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0b132b"/>
+                    <stop offset="65%" stop-color="#1c274c"/>
+                    <stop offset="100%" stop-color="#3c2f36"/>
+                  </linearGradient>
+                  <linearGradient id="starB" x1="0.5" y1="0" x2="0.5" y2="1">
+                    <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#f5cb69" stop-opacity="0"/>
+                  </linearGradient>
+                  <radialGradient id="mangerG" cx="50%" cy="60%" r="50%">
+                    <stop offset="0%" stop-color="#ffe799" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#d48a2c" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="400" height="180" fill="url(#skyB)"/>
+                <polygon points="200,24 118,166 282,166" fill="url(#starB)"/>
+                <g transform="translate(200,26)" style="animation: pulseGlow 3s ease-in-out infinite; transform-origin: 0 0;">
+                  <circle cx="0" cy="0" r="24" fill="#ffe79e" opacity="0.22"/>
+                  <path d="M0,-20 L4,-4 L20,0 L4,4 L0,20 L-4,4 L-20,0 L-4,-4 Z" fill="#fff7cc"/>
+                </g>
+                <path d="M0,148 Q110,126 200,140 T400,144 L400,180 L0,180 Z" fill="#251812"/>
+                <g transform="translate(115,76)">
+                  <circle cx="85" cy="64" r="54" fill="url(#mangerG)" style="animation: flicker 3s ease-in-out infinite; transform-origin: 85px 64px;"/>
+                  <rect x="22" y="34" width="9" height="58" fill="#3b2213"/>
+                  <rect x="139" y="34" width="9" height="58" fill="#3b2213"/>
+                  <polygon points="8,40 85,2 162,40 150,45 85,13 20,45" fill="#4f2f1b"/>
+                  <ellipse cx="85" cy="84" rx="28" ry="8" fill="#d9a84e"/>
+                  <path d="M67,72 L103,72 L96,86 L74,86 Z" fill="#5e381f"/>
+                  <line x1="72" y1="84" x2="66" y2="94" stroke="#452714" stroke-width="3"/>
+                  <line x1="98" y1="84" x2="104" y2="94" stroke="#452714" stroke-width="3"/>
+                  <ellipse cx="85" cy="70" rx="14" ry="8" fill="#fff6e0"/>
+                  <circle cx="77" cy="68" r="5" fill="#f7d7b5"/>
+                  <path d="M46,92 Q48,54 62,56 Q68,62 66,92 Z" fill="#2c1d28"/>
+                  <circle cx="57" cy="49" r="7" fill="#2c1d28"/>
+                  <path d="M104,92 Q104,50 118,50 Q128,58 128,92 Z" fill="#2c1e16"/>
+                  <circle cx="115" cy="43" r="7.5" fill="#2c1e16"/>
+                </g>
+              </svg>`;
+        }
+      }
+
+      // Compositor SVG en tiempo real para las 216 combinaciones (6 materiales × 6 mecanismos × 6 chispas)
+      function renderCompositeToySVG(sel, size = 86) {
+        const mat = getPart('material', sel.material);
+        const spk = getPart('spark', sel.spark);
+
+        // 1. Capa de Chispa Mágica (fondo/aura)
+        let sparkLayer = '';
+        if (sel.spark === 'luz') {
+          sparkLayer = `
+            <circle cx="60" cy="60" r="46" fill="#ffe792" opacity="0.22"/>
+            <g stroke="#fff2b5" stroke-width="2" stroke-linecap="round" opacity="0.88">
+              <line x1="60" y1="7" x2="60" y2="18"/><line x1="60" y1="102" x2="60" y2="113"/>
+              <line x1="7" y1="60" x2="18" y2="60"/><line x1="102" y1="60" x2="113" y2="60"/>
+              <line x1="22" y1="22" x2="30" y2="30"/><line x1="90" y1="90" x2="98" y2="98"/>
+              <line x1="98" y1="22" x2="90" y2="30"/><line x1="30" y1="90" x2="22" y2="98"/>
+            </g>`;
+        } else if (sel.spark === 'musica') {
+          sparkLayer = `
+            <circle cx="60" cy="60" r="44" fill="#f5d27a" opacity="0.16"/>
+            <circle cx="60" cy="60" r="38" fill="none" stroke="#f5d27a" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.65"/>
+            <text x="14" y="34" font-size="17" fill="#ffe48f">♪</text>
+            <text x="90" y="36" font-size="16" fill="#ffe48f">♫</text>
+            <text x="86" y="102" font-size="14" fill="#ffe48f">♪</text>`;
+        } else if (sel.spark === 'viento') {
+          sparkLayer = `
+            <circle cx="60" cy="60" r="42" fill="#9ee2ff" opacity="0.14"/>
+            <g fill="none" stroke="#b9ebff" stroke-width="2" stroke-linecap="round" opacity="0.82">
+              <path d="M12,32 Q36,20 56,30 T98,24"/>
+              <path d="M18,92 Q46,102 72,90 T108,94"/>
+            </g>`;
+        } else if (sel.spark === 'calor') {
+          sparkLayer = `
+            <circle cx="60" cy="60" r="47" fill="#ff9440" opacity="0.24"/>
+            <circle cx="60" cy="60" r="34" fill="#ffd273" opacity="0.22"/>
+            <g fill="#ffcf75" opacity="0.85">
+              <circle cx="26" cy="30" r="2.5"/><circle cx="94" cy="34" r="2.8"/><circle cx="88" cy="92" r="2.2"/>
+            </g>`;
+        } else if (sel.spark === 'memoria') {
+          sparkLayer = `
+            <circle cx="60" cy="60" r="45" fill="#d9a6ff" opacity="0.18"/>
+            <path d="M22,26 L24,31 L29,33 L24,35 L22,40 L20,35 L15,33 L20,31 Z" fill="#f6e0ff"/>
+            <path d="M96,24 L98,28 L102,30 L98,32 L96,36 L94,32 L90,30 L94,28 Z" fill="#f6e0ff"/>
+            <ellipse cx="60" cy="60" rx="44" ry="22" fill="none" stroke="#e9c8ff" stroke-width="1.3" transform="rotate(-24 60 60)" opacity="0.6"/>`;
+        } else if (sel.spark === 'calma') {
+          sparkLayer = `
+            <circle cx="60" cy="60" r="45" fill="#7be0a8" opacity="0.18"/>
+            <path d="M18,38 Q26,24 34,32 Q26,42 18,38 Z" fill="#a8f0c8" opacity="0.85"/>
+            <path d="M98,84 Q90,96 82,88 Q90,78 98,84 Z" fill="#a8f0c8" opacity="0.85"/>
+            <circle cx="60" cy="60" r="41" fill="none" stroke="#9beec0" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.7"/>`;
+        }
+
+        // 2. Capa de Material Base
+        let materialLayer = '';
+        if (!mat) {
+          materialLayer = `<rect x="32" y="34" width="56" height="52" rx="14" fill="none" stroke="#a68a64" stroke-width="2" stroke-dasharray="5 4"/>`;
+        } else if (sel.material === 'madera') {
+          materialLayer = `
+            <rect x="30" y="34" width="60" height="54" rx="12" fill="${mat.color}" stroke="${mat.stroke}" stroke-width="2.6"/>
+            <path d="M36,46 Q58,42 84,47 M36,60 Q62,64 84,59 M36,74 Q58,70 84,75" fill="none" stroke="#7d5028" stroke-width="1.5" opacity="0.65"/>`;
+        } else if (sel.material === 'laton') {
+          materialLayer = `
+            <polygon points="44,30 76,30 92,46 92,76 76,92 44,92 28,76 28,46" fill="${mat.color}" stroke="${mat.stroke}" stroke-width="2.6"/>
+            <line x1="38" y1="42" x2="54" y2="36" stroke="#fff4c4" stroke-width="3" stroke-linecap="round" opacity="0.8"/>`;
+        } else if (sel.material === 'cristal') {
+          materialLayer = `
+            <circle cx="60" cy="60" r="30" fill="${mat.color}" fill-opacity="0.58" stroke="${mat.stroke}" stroke-width="2.5"/>
+            <path d="M43,43 Q50,35 61,35" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+            <circle cx="76" cy="76" r="3" fill="#ffffff" opacity="0.7"/>`;
+        } else if (sel.material === 'cera') {
+          materialLayer = `
+            <rect x="35" y="34" width="50" height="56" rx="11" fill="${mat.color}" stroke="${mat.stroke}" stroke-width="2.5"/>
+            <path d="M36,44 Q44,54 50,45 Q57,56 64,46 Q74,52 84,44" fill="none" stroke="#fff2c2" stroke-width="2.6" stroke-linecap="round"/>`;
+        } else if (sel.material === 'tela') {
+          materialLayer = `
+            <rect x="30" y="33" width="60" height="56" rx="18" fill="${mat.color}" stroke="${mat.stroke}" stroke-width="2.4"/>
+            <rect x="36" y="39" width="48" height="44" rx="13" fill="none" stroke="#b3966d" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+        } else if (sel.material === 'arcilla') {
+          materialLayer = `
+            <path d="M44,32 L76,32 C88,46 88,76 74,90 L46,90 C32,76 32,46 44,32 Z" fill="${mat.color}" stroke="${mat.stroke}" stroke-width="2.6"/>
+            <ellipse cx="60" cy="34" rx="14" ry="4" fill="#9c4e2d" stroke="${mat.stroke}" stroke-width="1.5"/>`;
+        }
+
+        // 3. Capa de Ingenio / Mecanismo
+        let mechLayer = '';
+        if (sel.mechanism === 'engranajes') {
+          mechLayer = `
+            <g transform="translate(60,61)" style="animation: spinSlow 6s linear infinite;">
+              <circle cx="0" cy="0" r="13" fill="#e5b953" stroke="#5c3b09" stroke-width="2.2"/>
+              <rect x="-2.8" y="-18" width="5.6" height="36" rx="1.5" fill="#e5b953" stroke="#5c3b09" stroke-width="1.2"/>
+              <rect x="-18" y="-2.8" width="36" height="5.6" rx="1.5" fill="#e5b953" stroke="#5c3b09" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="4.5" fill="#2b190d"/>
+            </g>`;
+        } else if (sel.mechanism === 'hilos') {
+          mechLayer = `
+            <g>
+              <circle cx="60" cy="34" r="6" fill="#d4a03c" stroke="#523309" stroke-width="2"/>
+              <line x1="48" y1="40" x2="48" y2="82" stroke="#fff5db" stroke-width="2"/>
+              <line x1="60" y1="40" x2="60" y2="84" stroke="#fff5db" stroke-width="2"/>
+              <line x1="72" y1="40" x2="72" y2="82" stroke="#fff5db" stroke-width="2"/>
+              <circle cx="60" cy="76" r="5" fill="#d4a03c" stroke="#523309" stroke-width="1.6"/>
+            </g>`;
+        } else if (sel.mechanism === 'lentes') {
+          mechLayer = `
+            <g>
+              <circle cx="60" cy="61" r="16" fill="#dff8ff" fill-opacity="0.82" stroke="#d4a03c" stroke-width="3"/>
+              <line x1="51" y1="52" x2="68" y2="69" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="53" cy="54" r="3" fill="#ffffff"/>
+            </g>`;
+        } else if (sel.mechanism === 'aspas') {
+          mechLayer = `
+            <g transform="translate(60,61)" style="animation: spinSlow 3.6s linear infinite;">
+              <path d="M0,0 L-6,-22 L7,-18 Z" fill="#fcf8ee" stroke="#613a18" stroke-width="1.8"/>
+              <path d="M0,0 L22,-6 L18,7 Z" fill="#fcf8ee" stroke="#613a18" stroke-width="1.8"/>
+              <path d="M0,0 L6,22 L-7,18 Z" fill="#fcf8ee" stroke="#613a18" stroke-width="1.8"/>
+              <path d="M0,0 L-22,6 L-18,-7 Z" fill="#fcf8ee" stroke="#613a18" stroke-width="1.8"/>
+              <circle cx="0" cy="0" r="5" fill="#d4a03c" stroke="#523309" stroke-width="1.8"/>
+            </g>`;
+        } else if (sel.mechanism === 'lenguetas') {
+          mechLayer = `
+            <g>
+              <rect x="44" y="47" width="5" height="22" rx="2" fill="#f6ce6e" stroke="#634009" stroke-width="1.4"/>
+              <rect x="52" y="44" width="5" height="28" rx="2" fill="#f6ce6e" stroke="#634009" stroke-width="1.4"/>
+              <rect x="60" y="47" width="5" height="24" rx="2" fill="#f6ce6e" stroke="#634009" stroke-width="1.4"/>
+              <rect x="68" y="50" width="5" height="19" rx="2" fill="#f6ce6e" stroke="#634009" stroke-width="1.4"/>
+              <g transform="translate(60,42)" style="animation: swingPendulum 2.2s ease-in-out infinite;">
+                <line x1="0" y1="0" x2="0" y2="30" stroke="#fff3c4" stroke-width="2"/>
+                <circle cx="0" cy="31" r="4.5" fill="#c94b36"/>
+              </g>
+            </g>`;
+        } else if (sel.mechanism === 'aguja') {
+          mechLayer = `
+            <g transform="translate(60,61)">
+              <circle cx="0" cy="0" r="18" fill="#1b2638" fill-opacity="0.72" stroke="#e3b14b" stroke-width="2.4"/>
+              <g style="animation: needleWobble 2.8s ease-in-out infinite;">
+                <polygon points="0,-15 4.5,0 0,3 -4.5,0" fill="#e6533c"/>
+                <polygon points="0,15 4.5,0 0,-3 -4.5,0" fill="#f6f1e4"/>
+                <circle cx="0" cy="0" r="3" fill="#f6ce6e"/>
+              </g>
+            </g>`;
+        }
+
+        return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+          ${sparkLayer}
+          ${materialLayer}
+          ${mechLayer}
+        </svg>`;
+      }
+
+      function renderWorldMapSVG(fromIdx, toIdx) {
+        const nodes = [
+          { x: 64, y: 40, name: 'Taller' },
+          { x: 144, y: 66, name: 'Puerto' },
+          { x: 254, y: 60, name: 'Montaña' },
+          { x: 298, y: 128, name: 'Desierto' },
+          { x: 205, y: 158, name: 'Belén' }
+        ];
+        const segments = [
+          'M64,40 Q105,36 144,66',
+          'M144,66 Q200,82 254,60',
+          'M254,60 Q296,88 298,128',
+          'M298,128 Q260,162 205,158'
+        ];
+
+        let prevPaths = '';
+        for (let i = 0; i < fromIdx; i++) {
+          prevPaths += `<path d="${segments[i]}" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-dasharray="5 5" opacity="0.7"/>`;
+        }
+        const activePath = segments[fromIdx] || '';
+        const target = nodes[toIdx];
+
+        const nodesMarkup = nodes
+          .map((n, idx) => {
+            const visited = idx <= fromIdx;
+            const isTarget = idx === toIdx;
+            const fill = isTarget ? '#1f8a4c' : visited ? '#d4a03c' : '#a89372';
+            return `
+            <g transform="translate(${n.x},${n.y})">
+              ${isTarget ? `<circle r="17" fill="#1f8a4c" opacity="0.24" style="animation: pulseGlow 1.8s ease-in-out infinite;"/>` : ''}
+              <circle r="${isTarget ? 11 : 8}" fill="${fill}" stroke="#3b2312" stroke-width="2"/>
+              <text y="24" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#3a2210">${n.name}</text>
+            </g>`;
+          })
+          .join('');
+
+        return `<svg viewBox="0 0 360 195" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="195" fill="#e9d8b4"/>
+          <path d="M0,115 Q75,92 140,128 T265,175 L0,195 Z" fill="#c7d5cf" opacity="0.45"/>
+          <path d="M210,0 Q265,30 360,24 L360,0 Z" fill="#c7d5cf" opacity="0.35"/>
+          <g transform="translate(44,154)" opacity="0.55" stroke="#5e4024" fill="none">
+            <circle r="18" stroke-width="1"/>
+            <path d="M0,-16 L3,-3 L16,0 L3,3 L0,16 L-3,3 L-16,0 L-3,-3 Z" fill="#7a5430"/>
+            <text y="-21" text-anchor="middle" font-size="8" font-weight="bold" fill="#5e4024">N</text>
+          </g>
+          ${prevPaths}
+          <path d="${activePath}" fill="none" stroke="#1f8a4c" stroke-width="3.5" stroke-linecap="round" class="map-route-animated"/>
+          ${nodesMarkup}
+          <g transform="translate(${target.x},${target.y - 18})" style="animation: floatSlow 2.2s ease-in-out infinite;">
+            <path d="M0,-9 L2.5,-2.5 L9,0 L2.5,2.5 L0,9 L-2.5,2.5 L-9,0 L-2.5,-2.5 Z" fill="#d4a03c" stroke="#5c3808" stroke-width="1"/>
+          </g>
+        </svg>`;
+      }
+
+      /* =========================================================================
+         8. LÓGICA PRINCIPAL DE FABRICACIÓN Y EVALUACIÓN
+         ========================================================================= */
+      function buildBethlehemGift(sel) {
+        const mat = getPart('material', sel.material);
+        const mech = getPart('mechanism', sel.mechanism);
+        const spk = getPart('spark', sel.spark);
+        const name = `${mech.poetic} de ${mat.poetic} ${spk.poetic}`;
+        const poem = `Forjado con ${mat.label.toLowerCase()}, ensamblado con ${mech.label.toLowerCase()} y bendecido con ${spk.label.toLowerCase()}. Un recuerdo único de niñez para toda la vida.`;
+        return {
+          id: 'belen_custom',
+          name,
+          poem,
+          recipient: 'El Niño Jesús (Belén)',
+          combo: { ...sel }
+        };
+      }
+
+      function handleCraftSubmit() {
+        const act = ACTS[state.actIndex];
+        const sel = state.selection;
+
+        if (!sel.material || !sel.mechanism || !sel.spark) {
+          SoundEngine.playExperimentFizz(0);
+          triggerShake('prototypeBox');
+          state.lastExperiment = {
+            incomplete: true,
+            boriText: 'Antes de probar el invento, elegí una pieza de cada una de las 3 categorías (Material, Ingenio y Chispa).'
+          };
+          render();
+          return;
+        }
+
+        // Acto final en Belén: cualquiera de las 216 combinaciones es válida y única
+        if (act.isFinale) {
+          SoundEngine.playBethlehemChord();
+          triggerSparkles(28);
+          state.bethlehemToy = buildBethlehemGift(sel);
+          state.solvedActs[act.actNumber] = true;
+          state.lastExperiment = null;
+          state.screen = 'epilogue';
+          saveGame();
+          render();
+          return;
+        }
+
+        // Buscar si coincide con alguna rama válida de este acto
+        const matchedBranch = act.branches.find(
+          (b) =>
+            b.combo.material === sel.material &&
+            b.combo.mechanism === sel.mechanism &&
+            b.combo.spark === sel.spark
+        );
+
+        if (matchedBranch) {
+          SoundEngine.playSuccessBell();
+          triggerSparkles(24);
+          const isNew = !state.discoveredBranches[matchedBranch.id];
+          state.discoveredBranches[matchedBranch.id] = {
+            ...matchedBranch,
+            actId: act.id,
+            actIndex: act.actNumber
+          };
+          state.chosenToyByAct[act.actNumber] = matchedBranch.id;
+          state.solvedActs[act.actNumber] = true;
+          if (act.actNumber + 1 > state.highestAct) {
+            state.highestAct = Math.min(ACTS.length - 1, act.actNumber + 1);
+          }
+          state.lastSolvedBranch = matchedBranch;
+          state.wasNewBranch = isNew;
+          state.lastExperiment = null;
+          state.screen = 'result';
+          saveGame();
+          render();
+          return;
+        }
+
+        // Combinación experimental (NO resuelve el acto -> registrar en cuaderno + diagnóstico sin spoilers)
+        const proto = getExperimentalPrototype(sel);
+        const isNewProto = !state.discoveredPrototypes[proto.key];
+        state.discoveredPrototypes[proto.key] = proto;
+
+        const diagnosis = analyzeAttemptWithoutSpoilers(act, sel);
+        SoundEngine.playExperimentFizz(diagnosis.matchCount);
+        state.lastExperiment = {
+          incomplete: false,
+          isNewProto,
+          proto,
+          diagnosis
+        };
+        saveGame();
+        render();
+        triggerShake('prototypeBox');
+
+        // Desplazar suavemente hacia el diagnóstico
+        setTimeout(() => {
+          const card = document.getElementById('experimentCard');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 60);
+      }
+
+      /* =========================================================================
+         9. EFECTOS VISUALES
+         ========================================================================= */
+      function triggerSparkles(count = 20) {
+        const layer = document.getElementById('sparkleLayer');
+        if (!layer) return;
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement('div');
+          dot.className = 'sparkle-dot';
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const dist = 55 + Math.random() * 135;
+          dot.style.left = '50%';
+          dot.style.top = '36%';
+          dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+          dot.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+          dot.style.background = i % 3 === 0 ? '#ffffff' : i % 2 === 0 ? '#f6ce6e' : '#7ae8ad';
+          layer.appendChild(dot);
+          setTimeout(() => dot.remove(), 1200);
+        }
+      }
+
+      function triggerShake(elId) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.classList.remove('shake-anim');
+        void el.offsetWidth;
+        el.classList.add('shake-anim');
+      }
+
+      /* =========================================================================
+         10. RENDERIZADO DE PANTALLAS
+         ========================================================================= */
+      const stageEl = document.getElementById('stage');
+      const subStripEl = document.getElementById('subStrip');
+      const subStripActEl = document.getElementById('subStripAct');
+      const subStripStatsEl = document.getElementById('subStripStats');
+
+      function updateTopBarUI() {
+        document.getElementById('treeCountBadge').textContent = String(getTotalDiscoveredCount());
+
+        if (state.screen === 'title') {
+          subStripEl.style.display = 'none';
+        } else {
+          subStripEl.style.display = 'flex';
+          const act = ACTS[state.actIndex];
+          subStripActEl.textContent = state.screen === 'gallery' ? '★ Vitrina Final' : `✦ ${act.shortName}`;
+          const foundBranches = Object.keys(state.discoveredBranches).length;
+          const foundProtos = Object.keys(state.discoveredPrototypes).length;
+          subStripStatsEl.textContent = `Ramas ${foundBranches}/${TOTAL_STORY_BRANCHES} · Curiosos ${foundProtos}`;
+        }
+      }
+
+      function render() {
+        updateTopBarUI();
+        switch (state.screen) {
+          case 'title':
+            renderTitleScreen();
+            break;
+          case 'story':
+            renderStoryScreen();
+            break;
+          case 'workbench':
+            renderWorkbenchScreen();
+            break;
+          case 'result':
+            renderResultScreen();
+            break;
+          case 'map':
+            renderMapScreen();
+            break;
+          case 'epilogue':
+            renderEpilogueScreen();
+            break;
+          case 'gallery':
+            renderGalleryScreen();
+            break;
+        }
+      }
+
+      // 10.1 TÍTULO
+      function renderTitleScreen() {
+        const saved = loadGame();
+        const hasProgress = saved && (saved.highestAct > 0 || Object.keys(saved.discoveredBranches || {}).length > 0 || Object.keys(saved.discoveredPrototypes || {}).length > 0);
+
+        stageEl.innerHTML = `
+          <div class="fade-in stack-gap" style="flex:1;">
+            <div class="scene-window tall">
+              ${renderSceneSVG('title')}
+            </div>
+
+            <div class="parchment-card">
+              <div style="text-align:center;">
+                <span class="location-badge">🎄 Regalo del 25 de Diciembre</span>
+              </div>
+              <h1 class="title-hero">El cuarto Rey</h1>
+              <p class="subtitle-hero">216 combinaciones · Múltiples ramas por descubrir</p>
+
+              <p class="story-text" style="margin-top:11px; text-align:center; font-size:0.91rem;">
+                Leé cada historia con atención, investigá las propiedades de tus materiales y combiná ingenio con magia para encontrar al niño menos pensado.
+              </p>
+
+              <div class="stack-gap" style="margin-top:14px;">
+                ${
+                  hasProgress
+                    ? `<button class="btn btn-primary" id="continueBtn">✦ Continuar investigación</button>
+                       <button class="btn btn-secondary" id="newGameBtn">Empezar de cero</button>`
+                    : `<button class="btn btn-primary" id="startBtn">✦ Entrar al Taller</button>`
+                }
+              </div>
+            </div>
+
+            <div class="footer-links">
+              <span style="font-size:0.76rem; color:rgba(246,241,228,0.68); font-style:italic;">
+                Tip: Tocá 🌳 Árbol arriba en cualquier momento para ver tus ramas y prototipos
+              </span>
+            </div>
+          </div>
+        `;
+
+        const startBtn = document.getElementById('startBtn');
+        if (startBtn) {
+          startBtn.addEventListener('click', () => {
+            SoundEngine.init();
+            SoundEngine.playSpark();
+            state = createInitialState();
+            state.screen = 'story';
+            saveGame();
+            render();
+          });
+        }
+
+        const continueBtn = document.getElementById('continueBtn');
+        if (continueBtn) {
+          continueBtn.addEventListener('click', () => {
+            SoundEngine.init();
+            SoundEngine.playSpark();
+            state = {
+              ...createInitialState(),
+              ...saved,
+              selection: { material: null, mechanism: null, spark: null },
+              lastInspected: null,
+              lastExperiment: null
+            };
+            render();
+          });
+        }
+
+        const newGameBtn = document.getElementById('newGameBtn');
+        if (newGameBtn) {
+          newGameBtn.addEventListener('click', () => {
+            SoundEngine.playWoodGear();
+            openResetModal();
+          });
+        }
+      }
+
+      // 10.2 HISTORIA DEL ACTO
+      function renderStoryScreen() {
+        const act = ACTS[state.actIndex];
+
+        stageEl.innerHTML = `
+          <div class="fade-in stack-gap" style="flex:1;">
+            <div class="scene-window">
+              ${renderSceneSVG(act.sceneId)}
+            </div>
+
+            <div class="parchment-card">
+              <span class="location-badge">✦ ${act.badge}</span>
+              <h2 style="font-size:1.28rem; margin-bottom:9px;">${act.headline}</h2>
+
+              ${act.paragraphs.map((p) => `<p class="story-text">${p}</p>`).join('')}
+
+              <div style="margin-top:13px;">
+                <button class="btn ${act.isFinale ? 'btn-gold' : 'btn-primary'}" id="openBenchBtn">
+                  ${act.isFinale ? '✨ Abrir la mesa de Belén (216 opciones)' : '🛠️ Ir a la mesa de investigación'}
+                </button>
+              </div>
+            </div>
+
+            <div class="footer-links">
+              <button class="btn-link" id="backTitleBtn">Volver al inicio</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('openBenchBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          state.selection = { material: null, mechanism: null, spark: null };
+          state.lastInspected = null;
+          state.lastExperiment = null;
+          state.storyAccordionOpen = false;
+          state.screen = 'workbench';
+          render();
+        });
+
+        document.getElementById('backTitleBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          state.screen = 'title';
+          render();
+        });
+      }
+
+      // 10.3 MESA DE TRABAJO EXPANDIDA (6 × 6 × 6)
+      function renderWorkbenchScreen() {
+        const act = ACTS[state.actIndex];
+        const sel = state.selection;
+        const chosenMat = getPart('material', sel.material);
+        const chosenMech = getPart('mechanism', sel.mechanism);
+        const chosenSpk = getPart('spark', sel.spark);
+
+        const inspectedPart = state.lastInspected ? getPart(state.lastInspected.slot, state.lastInspected.id) : null;
+        const hintLevel = state.hintLevelByAct[act.actNumber] || 0;
+        const foundHere = act.isFinale ? (state.bethlehemToy ? 1 : 0) : getActDiscoveredBranches(act).length;
+
+        const renderOptionGrid = (slot) =>
+          CATALOG[slot]
+            .map(
+              (item) => `
+            <button class="craft-option ${sel[slot] === item.id ? 'selected' : ''}" data-slot="${slot}" data-id="${item.id}">
+              <span class="opt-ico">${item.icon}</span>
+              <span class="opt-text">${item.label}</span>
+            </button>`
+            )
+            .join('');
+
+        // Bloque de diagnóstico experimental sin spoilers
+        let experimentMarkup = '';
+        if (state.lastExperiment) {
+          if (state.lastExperiment.incomplete) {
+            experimentMarkup = `
+              <div class="experiment-card fade-in" id="experimentCard">
+                <div class="elf-note" style="margin-top:0;">
+                  <div class="elf-avatar">🧝</div>
+                  <div><strong>Elfo Tornillo:</strong> ${state.lastExperiment.boriText}</div>
+                </div>
+              </div>`;
+          } else {
+            const { isNewProto, proto, diagnosis } = state.lastExperiment;
+            const sparksHTML = [0, 1, 2]
+              .map((idx) => `<span class="r-spark ${idx < diagnosis.matchCount ? 'lit' : ''}">✦</span>`)
+              .join('');
+
+            experimentMarkup = `
+              <div class="experiment-card fade-in" id="experimentCard">
+                <div class="exp-header">
+                  <span class="exp-tag ${isNewProto ? 'new' : ''}">
+                    ${isNewProto ? '✨ Nuevo prototipo guardado en 🌳 Árbol' : '🧪 Prototipo experimental'}
+                  </span>
+                </div>
+                <div class="exp-title">${proto.name}</div>
+                <p class="exp-desc">${proto.desc}</p>
+
+                <div class="resonance-bar">
+                  <div>
+                    <div class="resonance-label">Sintonía con la historia</div>
+                    <div style="font-size:0.71rem; opacity:0.86;">${diagnosis.resonanceText}</div>
+                  </div>
+                  <div class="resonance-sparks" aria-label="${diagnosis.matchCount} de 3 en sintonía">
+                    ${sparksHTML}
+                  </div>
+                </div>
+
+                <div class="elf-note">
+                  <div class="elf-avatar">🧝</div>
+                  <div><strong>Elfo Tornillo (ingenio):</strong> ${diagnosis.boriText}</div>
+                </div>
+                <div class="elf-note">
+                  <div class="elf-avatar">🧝</div>
+                  <div><strong>Elfo Chispa (magia):</strong> ${diagnosis.tiloText}</div>
+                </div>
+              </div>`;
+          }
+        }
+
+        // Pistas progresivas desplegadas (Nivel 1..3, sin spoilers)
+        let hintsMarkup = '';
+        if (!act.isFinale && hintLevel > 0) {
+          hintsMarkup = `
+            <div class="hint-stack">
+              ${act.hints
+                .slice(0, hintLevel)
+                .map((h) => `<div class="hint-item fade-in">💡 ${h}</div>`)
+                .join('')}
+            </div>`;
+        }
+
+        stageEl.innerHTML = `
+          <div class="fade-in stack-gap" style="flex:1;">
+            <!-- Vista previa compuesta en tiempo real -->
+            <div class="prototype-box" id="prototypeBox">
+              <div class="prototype-canvas">
+                ${renderCompositeToySVG(sel, 86)}
+              </div>
+              <div class="prototype-summary">
+                <div class="prototype-title">
+                  <span>${act.isFinale ? 'Recuerdo para el Niño' : act.shortName}</span>
+                  ${
+                    !act.isFinale
+                      ? `<span class="branch-counter-mini">Ramas ${foundHere}/${act.branches.length}</span>`
+                      : `<span class="branch-counter-mini">216 libres</span>`
+                  }
+                </div>
+                <div class="slot-chips">
+                  <div class="slot-chip ${chosenMat ? 'filled' : ''}">
+                    ${chosenMat ? `${chosenMat.icon} ${chosenMat.label}` : '○ Material base'}
+                  </div>
+                  <div class="slot-chip ${chosenMech ? 'filled' : ''}">
+                    ${chosenMech ? `${chosenMech.icon} ${chosenMech.label}` : '○ Ingenio / mecanismo'}
+                  </div>
+                  <div class="slot-chip ${chosenSpk ? 'filled' : ''}">
+                    ${chosenSpk ? `${chosenSpk.icon} ${chosenSpk.label}` : '○ Chispa de magia'}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nota de taller viva sobre propiedades de la pieza tocada -->
+            <div class="workshop-note-box">
+              <span style="font-size:1.05rem;">${inspectedPart ? inspectedPart.icon : '📜'}</span>
+              <div>
+                ${
+                  inspectedPart
+                    ? `<strong>Nota de taller · ${inspectedPart.label}:</strong> ${inspectedPart.note}`
+                    : `<strong>Cuaderno de taller:</strong> Tocá cualquier pieza para investigar sus propiedades físicas o mágicas antes de combinar.`
+                }
+              </div>
+            </div>
+
+            <div class="parchment-card ${act.isFinale ? 'gold-border' : ''}">
+              <!-- Objetivo / consigna del acto al entrar a la mesa -->
+              <div class="story-quote" style="margin-top:0; margin-bottom:10px;">
+                ${act.quote}
+              </div>
+
+              <!-- Botón desplegable para releer la historia sin perder piezas -->
+              <div class="story-accordion">
+                <button class="accordion-toggle" id="toggleStoryAccBtn">
+                  <span>📖 Releer historia</span>
+                  <span>${state.storyAccordionOpen ? '▲' : '▼'}</span>
+                </button>
+                ${
+                  state.storyAccordionOpen
+                    ? `<div class="accordion-body fade-in">
+                         ${act.paragraphs.map((p) => `<p class="story-text" style="font-size:0.85rem; margin-top:8px;">${p}</p>`).join('')}
+                       </div>`
+                    : ''
+                }
+              </div>
+
+              <!-- Categoría 1: Material Base (6) -->
+              <div class="craft-group">
+                <div class="craft-label"><span>1. Material base</span><span>6 opciones</span></div>
+                <div class="option-grid-6">${renderOptionGrid('material')}</div>
+              </div>
+
+              <!-- Categoría 2: Ingenio / Mecanismo (6) -->
+              <div class="craft-group">
+                <div class="craft-label"><span>2. Ingenio y mecanismo</span><span>6 opciones</span></div>
+                <div class="option-grid-6">${renderOptionGrid('mechanism')}</div>
+              </div>
+
+              <!-- Categoría 3: Chispa de Magia (6) -->
+              <div class="craft-group">
+                <div class="craft-label"><span>3. Chispa de magia</span><span>6 opciones</span></div>
+                <div class="option-grid-6">${renderOptionGrid('spark')}</div>
+              </div>
+
+              <div class="stack-gap" style="margin-top:12px;">
+                <button class="btn ${act.isFinale ? 'btn-gold' : 'btn-primary'}" id="craftSubmitBtn">
+                  ${act.isFinale ? '🌟 Crear y entregar este recuerdo' : '🔧 Fabricar prototipo'}
+                </button>
+
+                ${
+                  !act.isFinale && hintLevel < act.hints.length
+                    ? `<button class="btn btn-hint" id="askHintBtn">
+                         💡 Pedir una pista a los elfos (${hintLevel}/${act.hints.length})
+                       </button>`
+                    : ''
+                }
+              </div>
+
+              ${hintsMarkup}
+              ${experimentMarkup}
+            </div>
+          </div>
+        `;
+
+        // Eventos de selección de las 18 piezas
+        stageEl.querySelectorAll('.craft-option').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const slot = btn.getAttribute('data-slot');
+            const id = btn.getAttribute('data-id');
+            state.selection[slot] = id;
+            state.lastInspected = { slot, id };
+            if (slot === 'spark') SoundEngine.playSpark();
+            else SoundEngine.playWoodGear();
+            render();
+          });
+        });
+
+        document.getElementById('toggleStoryAccBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          state.storyAccordionOpen = !state.storyAccordionOpen;
+          render();
+        });
+
+        document.getElementById('craftSubmitBtn').addEventListener('click', handleCraftSubmit);
+
+        const askHintBtn = document.getElementById('askHintBtn');
+        if (askHintBtn) {
+          askHintBtn.addEventListener('click', () => {
+            SoundEngine.playSpark();
+            state.hintLevelByAct[act.actNumber] = Math.min(act.hints.length, hintLevel + 1);
+            saveGame();
+            render();
+          });
+        }
+      }
+
+      // 10.4 PANTALLA DE RAMA DESCUBIERTA / JUGUETE EXITOSO
+      function renderResultScreen() {
+        const act = ACTS[state.actIndex];
+        const branch = state.lastSolvedBranch || act.branches[0];
+        const foundHere = getActDiscoveredBranches(act).length;
+        const remaining = act.branches.length - foundHere;
+        const isRevisitingOldAct = state.actIndex < state.highestAct && state.highestAct > act.actNumber + 1;
+
+        const mat = getPart('material', branch.combo.material);
+        const mech = getPart('mechanism', branch.combo.mechanism);
+        const spk = getPart('spark', branch.combo.spark);
+
+        stageEl.innerHTML = `
+          <div class="fade-in stack-gap" style="flex:1;">
+            <div class="parchment-card gold-border" style="text-align:center;">
+              <span class="location-badge">
+                ${state.wasNewBranch ? '🎉 ¡Nueva rama descubierta!' : '✦ Rama confirmada'} · ${foundHere}/${act.branches.length}
+              </span>
+
+              <div class="toy-showcase">
+                ${renderCompositeToySVG(branch.combo, 126)}
+              </div>
+
+              <h2 style="font-size:1.34rem; margin-bottom:5px;">${branch.name}</h2>
+              <div style="font-size:0.74rem; color:var(--green-xmas-dark); font-weight:700; margin-bottom:8px;">
+                ${mat.icon} ${mat.short} + ${mech.icon} ${mech.short} + ${spk.icon} ${spk.short}
+              </div>
+
+              <p class="story-text" style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:9px;">
+                ${branch.poem}
+              </p>
+
+              <div class="story-quote" style="text-align:left; font-size:0.86rem;">
+                ${branch.reaction}
+              </div>
+
+              <div class="clue-box" style="text-align:left;">
+                <div class="clue-label">🧭 ${act.clueTitle}</div>
+                <p class="clue-text">${act.clueText}</p>
+              </div>
+
+              <div class="stack-gap">
+                ${
+                  isRevisitingOldAct
+                    ? `<button class="btn btn-primary" id="jumpFrontBtn">🗺️ Volver a mi parada más avanzada (${ACTS[state.highestAct].shortName})</button>`
+                    : `<button class="btn btn-primary" id="nextMapBtn">🗺️ Seguir viaje hacia ${ACTS[state.actIndex + 1].shortName}</button>`
+                }
+                ${
+                  remaining > 0
+                    ? `<button class="btn btn-secondary" id="exploreMoreBtn">
+                         🛠️ Quedarse a inventar más variantes (${foundHere}/${act.branches.length})
+                       </button>`
+                    : `<button class="btn btn-secondary" id="openTreeBtn">🌳 ¡Inventaste todas las variantes acá! Ver Árbol</button>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+
+        const nextMapBtn = document.getElementById('nextMapBtn');
+        if (nextMapBtn) {
+          nextMapBtn.addEventListener('click', () => {
+            SoundEngine.playMapChime();
+            state.mapFrom = state.actIndex;
+            state.mapTo = state.actIndex + 1;
+            state.screen = 'map';
+            saveGame();
+            render();
+          });
+        }
+
+        const jumpFrontBtn = document.getElementById('jumpFrontBtn');
+        if (jumpFrontBtn) {
+          jumpFrontBtn.addEventListener('click', () => {
+            SoundEngine.playMapChime();
+            state.actIndex = state.highestAct;
+            state.screen = 'story';
+            saveGame();
+            render();
+          });
+        }
+
+        const exploreMoreBtn = document.getElementById('exploreMoreBtn');
+        if (exploreMoreBtn) {
+          exploreMoreBtn.addEventListener('click', () => {
+            SoundEngine.playWoodGear();
+            state.selection = { material: null, mechanism: null, spark: null };
+            state.lastExperiment = null;
+            state.screen = 'workbench';
+            render();
+          });
+        }
+
+        const openTreeBtn = document.getElementById('openTreeBtn');
+        if (openTreeBtn) {
+          openTreeBtn.addEventListener('click', () => {
+            SoundEngine.playSpark();
+            openTreeModal();
+          });
+        }
+      }
+
+      // 10.5 MAPA ANTIGUO ANIMADO
+      function renderMapScreen() {
+        const nextAct = ACTS[state.mapTo];
+        const travelLines = [
+          'El trineo despega entre la nieve siguiendo el rumor del Mesías recién nacido...',
+          'Con la pista de Erik, cruzás el mar brumoso rumbo a las cumbres del este...',
+          'Las palabras de Mei te guían hacia el sur, donde el cielo se abre sobre la arena...',
+          'La estrella brilla quieta sobre la colina. Detrás espera el establo humilde de Belén...'
+        ];
+
+        stageEl.innerHTML = `
+          <div class="fade-in stack-gap" style="flex:1;">
+            <div class="map-frame">
+              ${renderWorldMapSVG(state.mapFrom, state.mapTo)}
+            </div>
+
+            <div class="parchment-card" style="text-align:center;">
+              <span class="location-badge">🧭 En camino</span>
+              <h2 style="font-size:1.22rem; margin-bottom:7px;">Próximo destino: ${nextAct.locationName}</h2>
+              <p class="story-text" style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:13px;">
+                ${travelLines[state.mapFrom] || 'El viaje continúa bajo la luz de la estrella...'}
+              </p>
+              <button class="btn btn-primary" id="arriveBtn">✦ Llegar a ${nextAct.locationName}</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('arriveBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          state.actIndex = state.mapTo;
+          state.selection = { material: null, mechanism: null, spark: null };
+          state.lastExperiment = null;
+          state.screen = 'story';
+          saveGame();
+          render();
+        });
+      }
+
+      // 10.6 EPÍLOGO EN BELÉN
+      function renderEpilogueScreen() {
+        const gift = state.bethlehemToy;
+        const erikToy = state.discoveredBranches[state.chosenToyByAct[1]];
+        const meiToy = state.discoveredBranches[state.chosenToyByAct[2]];
+        const samiToy = state.discoveredBranches[state.chosenToyByAct[3]];
+
+        stageEl.innerHTML = `
+          <div class="fade-in stack-gap" style="flex:1;">
+            <div class="scene-window">
+              ${renderSceneSVG('belen')}
+            </div>
+
+            <div class="parchment-card gold-border" style="text-align:center;">
+              <span class="location-badge">🌟 Belén · El Recuerdo de la Niñez</span>
+
+              <div class="toy-showcase">
+                ${renderCompositeToySVG(gift.combo, 126)}
+              </div>
+
+              <h2 style="font-size:1.28rem; margin-bottom:6px;">${gift.name}</h2>
+              <p class="story-text" style="font-size:0.89rem; color:var(--ink-muted); margin-bottom:11px;">
+                ${gift.poem}
+              </p>
+
+              <div class="story-quote" style="text-align:left;">
+                Apoyás el juguete suavemente junto a la cuna de paja. El Niño lo mira bajo la luz mansa de la estrella y sonríe, abrazando ese pequeño recuerdo hecho con tus manos.
+              </div>
+
+              <p class="story-text" style="text-align:left; font-size:0.9rem;">
+                Al salir del establo pensás en el viaje que te trajo hasta acá:
+                ${erikToy ? `<strong>${erikToy.name}</strong> cuidando el sueño de Erik en el puerto, ` : ''}
+                ${meiToy ? `<strong>${meiToy.name}</strong> llenando de notas la montaña de Mei, ` : ''}
+                ${samiToy ? `y <strong>${samiToy.name}</strong> abrigando la noche de Sami en el desierto.` : ''}
+              </p>
+
+              <p class="story-text" style="text-align:left; font-size:0.9rem;">
+                Entonces comprendés el verdadero sentido de tu sueño: <strong>buscando regalarle a un solo Niño, nació la misión de volver al taller cada año para llevar luz, ingenio y recuerdos a todos los chicos del mundo.</strong>
+              </p>
+
+              <div style="margin-top:13px;">
+                <button class="btn btn-gold" id="goGalleryBtn">🎁 Abrir la Vitrina del Viaje</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('goGalleryBtn').addEventListener('click', () => {
+          SoundEngine.playSuccessBell();
+          triggerSparkles(22);
+          state.screen = 'gallery';
+          saveGame();
+          render();
+        });
+      }
+
+      // 10.7 VITRINA FINAL
+      function renderGalleryScreen() {
+        const gift = state.bethlehemToy;
+        const journeyToys = [0, 1, 2, 3]
+          .map((idx) => {
+            const bId = state.chosenToyByAct[idx];
+            return bId ? state.discoveredBranches[bId] : null;
+          })
+          .filter(Boolean);
+
+        const foundBranches = Object.keys(state.discoveredBranches).length;
+        const foundProtos = Object.keys(state.discoveredPrototypes).length;
+
+        stageEl.innerHTML = `
+          <div class="fade-in stack-gap" style="flex:1;">
+            <div class="parchment-card gold-border">
+              <div style="text-align:center; margin-bottom:9px;">
+                <span class="location-badge">🎄 ¡Feliz Navidad!</span>
+                <h2 style="font-size:1.38rem;">La Vitrina del Año 0</h2>
+                <p class="subtitle-hero">
+                  Ramas descubiertas: ${foundBranches}/${TOTAL_STORY_BRANCHES} · Prototipos curiosos: ${foundProtos}
+                </p>
+              </div>
+
+              <div class="gallery-grid">
+                ${
+                  gift
+                    ? `<div class="gallery-item featured" data-inspect="belen">
+                         <div class="gallery-thumb">${renderCompositeToySVG(gift.combo, 74)}</div>
+                         <div>
+                           <div style="font-size:0.67rem; font-weight:800; color:#9c6914; text-transform:uppercase; letter-spacing:0.6px;">★ Recuerdo único de Belén</div>
+                           <div class="gallery-toy-name" style="font-size:0.93rem; margin-top:2px;">${gift.name}</div>
+                           <div class="gallery-recipient">Para: El Niño Jesús</div>
+                         </div>
+                       </div>`
+                    : ''
+                }
+                ${journeyToys
+                  .map(
+                    (t) => `
+                  <div class="gallery-item" data-inspect="${t.id}">
+                    <div class="gallery-thumb">${renderCompositeToySVG(t.combo, 60)}</div>
+                    <div class="gallery-toy-name">${t.name}</div>
+                    <div class="gallery-recipient">${ACTS[t.actIndex].recipient.split(',')[0]}</div>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+
+              <div class="clue-box" style="text-align:center;">
+                <p class="clue-text" style="font-size:0.91rem;">
+                  “Que nunca falten el ingenio, la luz mansa ni los pequeños recuerdos hechos con amor.<br/><strong>¡Muy Feliz Navidad!</strong>”
+                </p>
+              </div>
+
+              <div class="stack-gap" style="margin-top:11px;">
+                <button class="btn btn-primary" id="openTreeFromGalleryBtn">🌳 Explorar otras ramas en el Árbol</button>
+                <button class="btn btn-gold" id="reCraftBelenBtn">✨ Inventar otro recuerdo para Belén</button>
+                <button class="btn btn-secondary" id="resetFromGalleryBtn">↺ Reiniciar todo el progreso</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        stageEl.querySelectorAll('.gallery-item').forEach((card) => {
+          card.addEventListener('click', () => {
+            SoundEngine.playSpark();
+            const key = card.getAttribute('data-inspect');
+            if (key === 'belen' && state.bethlehemToy) {
+              openInspectToyModal(state.bethlehemToy, 'Belén');
+            } else if (state.discoveredBranches[key]) {
+              const t = state.discoveredBranches[key];
+              openInspectToyModal(t, ACTS[t.actIndex].locationName);
+            }
+          });
+        });
+
+        document.getElementById('openTreeFromGalleryBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          openTreeModal();
+        });
+
+        document.getElementById('reCraftBelenBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          state.actIndex = 4;
+          state.selection = { material: null, mechanism: null, spark: null };
+          state.screen = 'workbench';
+          render();
+        });
+
+        document.getElementById('resetFromGalleryBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          openResetModal();
+        });
+      }
+
+      /* =========================================================================
+         11. MODALES — ÁRBOL DE RAMIFICACIONES, INSPECTOR Y REINICIO
+         ========================================================================= */
+      const modalRoot = document.getElementById('modalRoot');
+
+      function closeModal() {
+        modalRoot.innerHTML = '';
+      }
+
+      function openTreeModal() {
+        const foundBranches = Object.keys(state.discoveredBranches).length;
+        const protosList = Object.values(state.discoveredPrototypes).reverse();
+
+        let bodyHTML = '';
+
+        if (state.treeTab === 'branches') {
+          bodyHTML = ACTS.map((act) => {
+            if (act.isFinale) {
+              const hasBelen = Boolean(state.bethlehemToy);
+              return `
+                <div class="tree-act-block">
+                  <div class="tree-act-head">
+                    <div class="tree-act-title">🌟 ${act.shortName}</div>
+                    <span class="exp-tag ${hasBelen ? 'new' : ''}">${hasBelen ? '1/216 creados' : 'Por llegar'}</span>
+                  </div>
+                  <div class="tree-branch-list">
+                    ${
+                      hasBelen
+                        ? `<div class="tree-branch-node unlocked">
+                             <div style="width:40px;height:40px;flex-shrink:0;">${renderCompositeToySVG(state.bethlehemToy.combo, 40)}</div>
+                             <div><strong>${state.bethlehemToy.name}</strong><div style="font-size:0.72rem;color:var(--ink-muted);">Tu recuerdo único de Belén</div></div>
+                           </div>`
+                        : `<div class="tree-branch-node locked"><span>🔒</span><span>216 combinaciones posibles esperan en el pesebre</span></div>`
+                    }
+                  </div>
+                </div>`;
+            }
+
+            const foundHere = getActDiscoveredBranches(act).length;
+            const actLocked = act.actNumber > state.highestAct;
+
+            return `
+              <div class="tree-act-block">
+                <div class="tree-act-head">
+                  <div class="tree-act-title">${actLocked ? '🔒' : '✦'} ${act.shortName}</div>
+                  <span class="exp-tag ${foundHere > 0 ? 'new' : ''}">${foundHere}/${act.branches.length} ramas</span>
+                </div>
+                <div class="tree-branch-list">
+                  ${act.branches
+                    .map((b, idx) => {
+                      const unlocked = Boolean(state.discoveredBranches[b.id]);
+                      if (unlocked) {
+                        const m = getPart('material', b.combo.material);
+                        const k = getPart('mechanism', b.combo.mechanism);
+                        const s = getPart('spark', b.combo.spark);
+                        return `
+                          <div class="tree-branch-node unlocked">
+                            <div style="width:40px;height:40px;flex-shrink:0;">${renderCompositeToySVG(b.combo, 40)}</div>
+                            <div>
+                              <strong>${b.name}</strong>
+                              <div style="font-size:0.71rem;color:var(--green-xmas-dark);">${m.icon} ${m.short} + ${k.icon} ${k.short} + ${s.icon} ${s.short}</div>
+                            </div>
+                          </div>`;
+                      }
+                      return `
+                        <div class="tree-branch-node locked">
+                          <span>❓</span>
+                          <span>Rama ${String.fromCharCode(65 + idx)} por investigar</span>
+                        </div>`;
+                    })
+                    .join('')}
+                </div>
+              </div>`;
+          }).join('');
+        } else if (state.treeTab === 'prototypes') {
+          if (protosList.length === 0) {
+            bodyHTML = `
+              <div style="text-align:center; padding:22px 10px; color:var(--ink-muted); font-size:0.86rem;">
+                Todavía no fabricaste ningún prototipo experimental.<br/>
+                ¡Combiná piezas distintas en la mesa de trabajo para descubrir inventos curiosos del taller!
+              </div>`;
+          } else {
+            bodyHTML = protosList
+              .map((p) => {
+                const m = getPart('material', p.sel.material);
+                const k = getPart('mechanism', p.sel.mechanism);
+                const s = getPart('spark', p.sel.spark);
+                return `
+                  <div class="proto-list-item">
+                    <div class="proto-list-head">
+                      <strong style="font-family:var(--font-serif); font-size:0.9rem;">${p.name}</strong>
+                      <span style="font-size:0.82rem;">${m.icon}${k.icon}${s.icon}</span>
+                    </div>
+                    <div style="font-size:0.77rem; color:var(--ink-muted); line-height:1.38;">${p.desc}</div>
+                  </div>`;
+              })
+              .join('');
+          }
+        } else {
+          // Pestaña Progreso y Revisitación
+          bodyHTML = `
+            <p style="font-size:0.8rem; color:var(--ink-muted); margin:0 0 10px;">
+              Volvé a cualquier parada desbloqueada para investigar otras ramas de juguetes sin perder tu avance general.
+            </p>
+            ${ACTS.map((act) => {
+              const unlocked = act.actNumber <= state.highestAct;
+              const foundHere = act.isFinale ? (state.bethlehemToy ? 1 : 0) : getActDiscoveredBranches(act).length;
+              return `
+                <div class="revisit-row">
+                  <div>
+                    <div style="font-family:var(--font-serif); font-weight:700; font-size:0.88rem;">
+                      ${unlocked ? '✦' : '🔒'} ${act.shortName}
+                    </div>
+                    <div style="font-size:0.73rem; color:var(--ink-muted);">
+                      ${act.isFinale ? (foundHere ? 'Recuerdo creado' : 'Destino final') : `${foundHere}/${act.branches.length} ramas descubiertas`}
+                    </div>
+                  </div>
+                  <button class="mini-action-btn" data-visit-act="${act.actNumber}" ${unlocked ? '' : 'disabled'}>
+                    ${unlocked ? 'Investigar' : 'Bloqueado'}
+                  </button>
+                </div>`;
+            }).join('')}
+            <div style="margin-top:12px;">
+              <button class="btn btn-secondary" id="modalResetBtn" style="font-size:0.83rem; padding:10px;">
+                ↺ Reiniciar todo el progreso
+              </button>
+            </div>
+          `;
+        }
+
+        modalRoot.innerHTML = `
+          <div class="modal-backdrop" id="modalBackdrop">
+            <div class="parchment-card gold-border modal-card">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h3 style="font-size:1.15rem;">🌳 Cuaderno y Árbol</h3>
+                <button class="mini-action-btn" id="closeTreeBtn" style="background:var(--wood-dark); color:var(--gold-bright);">✕ Cerrar</button>
+              </div>
+              <div style="font-size:0.75rem; color:var(--ink-muted); margin-top:3px;">
+                Ramas: <strong>${foundBranches}/${TOTAL_STORY_BRANCHES}</strong> · Prototipos curiosos: <strong>${protosList.length}</strong>
+              </div>
+
+              <div class="tab-row">
+                <button class="tab-btn ${state.treeTab === 'branches' ? 'active' : ''}" data-tab="branches">🌳 Ramas</button>
+                <button class="tab-btn ${state.treeTab === 'prototypes' ? 'active' : ''}" data-tab="prototypes">🧪 Curiosos (${protosList.length})</button>
+                <button class="tab-btn ${state.treeTab === 'progress' ? 'active' : ''}" data-tab="progress">🧭 Viaje</button>
+              </div>
+
+              <div class="modal-scroll">${bodyHTML}</div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('closeTreeBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          closeModal();
+        });
+
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'modalBackdrop') closeModal();
+        });
+
+        modalRoot.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            SoundEngine.playWoodGear();
+            state.treeTab = btn.getAttribute('data-tab');
+            openTreeModal();
+          });
+        });
+
+        modalRoot.querySelectorAll('[data-visit-act]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const actNum = Number(btn.getAttribute('data-visit-act'));
+            SoundEngine.playMapChime();
+            state.actIndex = actNum;
+            state.selection = { material: null, mechanism: null, spark: null };
+            state.lastInspected = null;
+            state.lastExperiment = null;
+            state.screen = 'workbench';
+            saveGame();
+            closeModal();
+            render();
+          });
+        });
+
+        const modalResetBtn = document.getElementById('modalResetBtn');
+        if (modalResetBtn) {
+          modalResetBtn.addEventListener('click', () => {
+            SoundEngine.playWoodGear();
+            openResetModal();
+          });
+        }
+      }
+
+      function openInspectToyModal(toy, locationLabel) {
+        const m = getPart('material', toy.combo.material);
+        const k = getPart('mechanism', toy.combo.mechanism);
+        const s = getPart('spark', toy.combo.spark);
+
+        modalRoot.innerHTML = `
+          <div class="modal-backdrop" id="modalBackdrop">
+            <div class="parchment-card gold-border modal-card" style="text-align:center;">
+              <span class="location-badge">✦ ${locationLabel}</span>
+              <div class="toy-showcase" style="width:130px; height:130px;">
+                ${renderCompositeToySVG(toy.combo, 114)}
+              </div>
+              <h3 style="font-size:1.22rem; margin-bottom:5px;">${toy.name}</h3>
+              <div style="font-size:0.75rem; color:var(--green-xmas-dark); font-weight:700; margin-bottom:9px;">
+                ${m.icon} ${m.label} · ${k.icon} ${k.label} · ${s.icon} ${s.label}
+              </div>
+              <p class="story-text" style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:14px;">
+                ${toy.poem}
+              </p>
+              <button class="btn btn-primary" id="closeInspectBtn">Cerrar</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('closeInspectBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          closeModal();
+        });
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'modalBackdrop') closeModal();
+        });
+      }
+
+      function openResetModal() {
+        modalRoot.innerHTML = `
+          <div class="modal-backdrop" id="modalBackdrop">
+            <div class="parchment-card modal-card" style="text-align:center;">
+              <h3 style="font-size:1.18rem; margin-bottom:8px;">¿Reiniciar todo el progreso?</h3>
+              <p class="story-text" style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:14px;">
+                Se borrarán todas tus ramas descubiertas, prototipos curiosos y el avance del viaje para empezar desde el Taller del Año 0.
+              </p>
+              <div class="stack-gap">
+                <button class="btn btn-primary" id="confirmResetBtn" style="background:linear-gradient(180deg,#c94b38,#993021);">
+                  Sí, empezar desde cero
+                </button>
+                <button class="btn btn-secondary" id="cancelResetBtn">Cancelar</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          clearSave();
+          state = createInitialState();
+          state.screen = 'story';
+          saveGame();
+          closeModal();
+          render();
+        });
+        document.getElementById('cancelResetBtn').addEventListener('click', () => {
+          SoundEngine.playWoodGear();
+          closeModal();
+        });
+        document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'modalBackdrop') closeModal();
+        });
+      }
+
+      /* =========================================================================
+         12. INICIALIZACIÓN Y EVENTOS GLOBALES
+         ========================================================================= */
+      const tryStartGameMusic = () => {
+        SoundEngine.startBgm();
+        if (SoundEngine.bgm && !SoundEngine.bgm.paused) {
+          ['click', 'touchstart', 'keydown'].forEach((ev) =>
+            document.removeEventListener(ev, tryStartGameMusic)
+          );
+        }
+      };
+      ['click', 'touchstart', 'keydown'].forEach((ev) =>
+        document.addEventListener(ev, tryStartGameMusic, { passive: true })
+      );
+
+      document.getElementById('treeModalBtn').addEventListener('click', () => {
+        SoundEngine.init();
+        SoundEngine.playWoodGear();
+        openTreeModal();
+      });
+
+      document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        SoundEngine.playWoodGear();
+        state.screen = 'title';
+        render();
+      });
+
+      window.addEventListener('load', () => {
+        const saved = loadGame();
+        if (saved) {
+          // Mantener contador en la barra superior incluso en la portada
+          state.discoveredBranches = saved.discoveredBranches || {};
+          state.discoveredPrototypes = saved.discoveredPrototypes || {};
+          state.bethlehemToy = saved.bethlehemToy || null;
+          state.highestAct = saved.highestAct || 0;
+          state.solvedActs = saved.solvedActs || {};
+          state.chosenToyByAct = saved.chosenToyByAct || {};
+        }
+        SoundEngine.startBgm();
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

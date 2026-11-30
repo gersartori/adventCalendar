@@ -1,0 +1,6 @@
+# El contenido en texto plano NO se sube: ahí están los secretos sin cifrar.
+fuente/
+
+node_modules/
+qr/
+.DS_Store

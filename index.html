@@ -1,0 +1,89 @@
+<!--  -->
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendario de Adviento</title>
+  <meta name="theme-color" content="#331d10">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Caveat:wght@600&family=Inter:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <p id="mensaje-estado" class="estado" role="status">Cargando el calendario…</p>
+
+    <section id="intro" class="hoja-intro" aria-labelledby="intro-titulo-principal" hidden>
+      <h1 id="intro-titulo-principal" class="intro-titulo-principal">Calendario de Adviento para la Meli</h1>
+      <h2 id="intro-titulo">Cómo funciona</h2>
+      <p id="bienvenida"></p>
+      <ol id="pasos" class="pasos"></ol>
+      <button type="button" class="btn" id="empezar">Ir al calendario</button>
+    </section>
+
+    <section id="calendario" hidden>
+      <div id="grilla" class="grilla"></div>
+
+      <div id="juego-final" class="juego-final" hidden>
+        <div class="juego-info">
+          <h3 id="juego-titulo">Regalo debajo del arbolito</h3>
+          <p id="juego-descripcion"></p>
+        </div>
+        <button type="button" class="btn" id="juego-btn" disabled>Bloqueado</button>
+      </div>
+      <p class="pie">
+        <button type="button" class="texto-btn" id="ver-intro">Volver a leer las instrucciones</button>
+      </p>
+    </section>
+
+    <noscript>
+      <p class="estado">Esta página necesita JavaScript para funcionar.</p>
+    </noscript>
+  </main>
+
+  <dialog id="dialogo">
+    <div class="hoja">
+      <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+
+      <div id="vista-cargando" hidden>
+        <p class="abriendo">Abriendo el casillero…</p>
+      </div>
+
+      <div id="vista-clave" hidden>
+        <p class="dia-chico">Día <span id="clave-dia"></span></p>
+        <h2>Escribí la contraseña</h2>
+        <form id="form" novalidate>
+          <label class="sr" for="clave">Contraseña del día</label>
+          <input id="clave" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+            enterkeyhint="go">
+          <p id="error" class="error" role="alert"></p>
+          <button type="submit" class="btn" id="btn-abrir">Abrir</button>
+        </form>
+      </div>
+
+      <div id="vista-contenido" hidden>
+        <div class="emoji" id="c-emoji" aria-hidden="true"></div>
+        <p class="dia-chico">Día <span id="c-dia"></span></p>
+        <h2 id="c-titulo"></h2>
+        <div id="c-mensaje" class="mensaje"></div>
+        <img id="c-imagen" class="foto" alt="" hidden>
+        <a id="c-enlace" class="btn btn-claro" target="_blank" rel="noopener noreferrer" hidden></a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="cripto.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
