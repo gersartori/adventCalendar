@@ -309,7 +309,7 @@ dialog[open] { animation: aparecer 0.22s ease-out; }
 dialog::backdrop { background: rgba(12, 6, 2, 0.72); backdrop-filter: blur(2px); }
 @keyframes aparecer { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-.hoja { position: relative; padding: 28px 22px 24px; text-align: center; }
+.hoja { position: relative; padding: 36px 22px 24px; text-align: center; }
 .hoja::before {
   content: '';
   position: absolute; inset: 7px;
@@ -320,14 +320,44 @@ dialog::backdrop { background: rgba(12, 6, 2, 0.72); backdrop-filter: blur(2px);
 .hoja > * { position: relative; }
 
 .cerrar {
-  position: absolute !important; top: 10px; right: 12px;
-  width: 38px; height: 38px;
+  position: absolute !important; top: 6px; right: 6px;
+  z-index: 10;
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  padding: 0;
   border: 0; border-radius: 50%;
-  font-size: 1.6rem; line-height: 1;
-  color: var(--madera-tablero); background: transparent;
+  font-size: 1.9rem; line-height: 1;
+  color: var(--madera-tablero);
+  background: rgba(92, 53, 28, 0.08);
   cursor: pointer;
+  touch-action: manipulation;
 }
-.cerrar:hover { background: rgba(92, 53, 28, 0.1); }
+.cerrar:hover { background: rgba(92, 53, 28, 0.16); }
+.cerrar:active { background: rgba(92, 53, 28, 0.24); transform: scale(0.94); }
+
+.acciones-clave {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.acciones-clave .btn {
+  min-width: 160px;
+}
+
+.btn-cancelar {
+  border: 0;
+  background: transparent;
+  padding: 10px 20px;
+  font: 600 0.95rem var(--f-texto);
+  color: #6b4c35;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn-cancelar:active { opacity: 0.65; }
 
 .dia-chico { margin: 0; font-family: var(--f-mano); font-size: 1.45rem; line-height: 1; color: var(--cinta-verde-osc); }
 .hoja h2 { margin: 6px 0 10px; font-size: 1.45rem; font-weight: 800; line-height: 1.15; color: var(--madera-tablero); text-wrap: balance; }
