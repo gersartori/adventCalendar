@@ -34,6 +34,7 @@ const el = {
   verIntro: $('#ver-intro'),
   dialogo: $('#dialogo'),
   cerrar: $('#cerrar'),
+  cancelar: $('#cancelar'),
   vistaCargando: $('#vista-cargando'),
   vistaClave: $('#vista-clave'),
   vistaContenido: $('#vista-contenido'),
@@ -252,9 +253,60 @@ function mostrarError(texto) {
   el.error.classList.add('sacudir');
 }
 
-el.cerrar.addEventListener('click', () => el.dialogo.close());
+function cerrarVentana() {
+  if (!el.dialogo.open) return;
+  el.clave.blur();
+  el.dialogo.close();
+}
+
+function enlazarCierreTactil(boton) {
+  if (!boton) return;
+  let inicio = null;
+  boton.addEventListener('mousedown', (e) => e.preventDefault());
+  boton.addEventListener('touchstart', (e) => {
+    const t = e.changedTouches[0];
+    inicio = { x: t.clientX, y: t.clientY };
+  }, { passive: true });
+  boton.addEventListener('touchend', (e) => {
+    if (!inicio) return;
+    const t = e.changedTouches[0];
+    const dist = Math.hypot(t.clientX - inicio.x, t.clientY - inicio.y);
+    inicio = null;
+    if (dist < 18) {
+      e.preventDefault();
+      cerrarVentana();
+    }
+  });
+  boton.addEventListener('click', cerrarVentana);
+}
+
+enlazarCierreTactil(el.cerrar);
+enlazarCierreTactil(el.cancelar);
+
+let toqueFondo = null;
+el.dialogo.addEventListener('touchstart', (e) => {
+  if (e.target === el.dialogo) {
+    const t = e.changedTouches[0];
+    toqueFondo = { x: t.clientX, y: t.clientY };
+  } else {
+    toqueFondo = null;
+  }
+}, { passive: true });
+el.dialogo.addEventListener('touchend', (e) => {
+  if (toqueFondo && e.target === el.dialogo) {
+    const t = e.changedTouches[0];
+    const dist = Math.hypot(t.clientX - toqueFondo.x, t.clientY - toqueFondo.y);
+    toqueFondo = null;
+    if (dist < 16) {
+      e.preventDefault();
+      cerrarVentana();
+    }
+  } else {
+    toqueFondo = null;
+  }
+});
 el.dialogo.addEventListener('click', (e) => {
-  if (e.target === el.dialogo) el.dialogo.close();
+  if (e.target === el.dialogo) cerrarVentana();
 });
 el.dialogo.addEventListener('close', () => {
   actual = null;
